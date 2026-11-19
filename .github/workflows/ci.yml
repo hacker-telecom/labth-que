@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    name: API — typage, lint, tests unitaires et base de données
+    runs-on: ubuntu-24.04
+    services:
+      # Même famille d'image qu'en production (PostgreSQL 17 + pgvector).
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_PG_HOST: localhost
+      TEST_PG_PORT: '5432'
+      TEST_PG_ADMIN_USER: postgres
+      TEST_PG_ADMIN_PASSWORD: postgres
+      AUBE_OWNER_PASSWORD: ci_owner_pw
+      AUBE_APP_PASSWORD: ci_app_pw
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Client PostgreSQL (utilisé par le script d'initialisation)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+      - run: npm ci
+      - run: npm run typecheck -w @aube/api
+      - run: npm run lint -w @aube/api
+      - run: npm test -w @aube/api
+      - run: npm run test:db -w @aube/api
+      - name: Pas de dérive entre le schéma et les migrations
+        working-directory: apps/api
+        run: |
+          npx drizzle-kit generate --name=drift_check | tee drift.log
+          grep -q "No schema changes" drift.log
+      - run: npm run build -w @aube/api

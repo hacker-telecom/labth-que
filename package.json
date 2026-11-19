@@ -1,0 +1,16 @@
+{
+  "name": "aube-nouvelle-archives",
+  "private": true,
+  "description": "Bibliothèque numérique universitaire de l'Université Aube Nouvelle",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present"
+  }
+}
