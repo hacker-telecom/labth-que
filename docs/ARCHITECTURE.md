@@ -9,6 +9,8 @@
 |---|---|---|---|
 | ORM | Prisma 7.10.1 | **Drizzle ORM 0.45.4** (drizzle-kit 0.31.11) | Prisma 7 télécharge son moteur de migration depuis `binaries.prisma.sh` à l'exécution : impossible à tester dans l'environnement de développement, et dépendance réseau gênante sur un serveur isolé. Drizzle est en JavaScript pur et décrit nativement ce dont le projet a besoin (type `vector`, index HNSW et GIN, index partiels, contraintes CHECK), là où Prisma impose des colonnes « Unsupported » et des index (HNSW) à maintenir en dehors de son schéma. Le cahier des charges autorise « Prisma ORM ou solution équivalente ». |
 | Tests de l'API | Jest | **Vitest** | Outil par défaut du squelette officiel NestJS 12 (projet ESM). |
+| Validation | class-validator | **Zod 4** via `StandardSchemaValidationPipe` | Mécanisme natif de NestJS 12 ; Swagger 12 convertit les schémas Zod en OpenAPI. |
+| Limitation des requêtes | stockage Redis | stockage Redis **écrit dans le projet** (script Lua atomique), repli en mémoire si Redis tombe | Le paquet communautaire existant ne déclare pas la compatibilité avec NestJS 12. |
 | Tronc commun | question ouverte | **pris en charge** | Catalogue `subjects` et rattachement par `subject_offerings` (matière, filière, semestre). |
 | Embeddings | dimension selon fournisseur | **1024** | Dimension commune à OpenAI text-embedding-3 (paramètre `dimensions`), Mistral `mistral-embed`, bge-m3 et multilingual-e5-large : le fournisseur peut être choisi plus tard. |
 | Fichiers | colonnes dans `document_versions` | table **`files`** | Un seul pipeline (antivirus, extraction, OCR) pour les sujets et les pièces jointes de corrigés. |
@@ -73,7 +75,7 @@ Chaque fonctionnalité non vérifiable ici sera signalée comme telle dans les c
 |---|---|---|
 | Forme de l'application | **Monolithe modulaire** (une API NestJS) + un **worker** issu du même code | La charge d'une bibliothèque universitaire ne justifie pas des microservices. Le worker isole les traitements lourds (OCR, LibreOffice, embeddings) pour qu'ils ne ralentissent pas l'API. On peut multiplier les workers si la charge augmente. |
 | Frontend | **Next.js 16** (App Router), TypeScript, Tailwind CSS 4, shadcn/ui | Les pages publiques sont rendues côté serveur (référencement, mobile sur connexions lentes). Le tableau de bord administratif est rendu côté client. |
-| Backend | **NestJS 12**, Swagger, class-validator | Architecture modulaire native, injection de dépendances, documentation OpenAPI générée. |
+| Backend | **NestJS 12**, Swagger, validation par schémas **Zod** (Standard Schema, natif dans NestJS 12) | Architecture modulaire native, injection de dépendances. Un même schéma Zod valide l'entrée, type le code et génère la documentation OpenAPI. Messages de validation en français. |
 | Langage | **TypeScript 6.0** (pas la 7.0 récente) | La CLI NestJS 12 embarque TypeScript ~6.0. TypeScript 7 émet bien les métadonnées de décorateurs (vérifié), mais l'outillage Nest n'est pas encore aligné. Montée de version prévue plus tard. |
 | Runtime | **Node.js 24 LTS** | Node 22 sort du support en avril 2027 : trop tôt pour un logiciel censé durer. |
 | ORM | **Drizzle ORM 0.45.4**, versions figées | Voir « Écarts » ci-dessus. Schéma TypeScript dans `apps/api/src/database/schema/`, migrations SQL versionnées et relues. Les triggers, fonctions et vues sont dans des migrations SQL manuelles. |
@@ -255,7 +257,7 @@ La dimension est fixée à 1024 (voir « Écarts »). Changer de modèle déclen
 PostgreSQL 17 (+ pgvector, unaccent, pg_trgm, citext), Redis 7, MinIO, ClamAV, Nginx, un serveur SMTP pour les emails transactionnels.
 
 ### apps/api (principales)
-`@nestjs/{core,common,platform-express,config,swagger,throttler,schedule}` 12.x, `drizzle-orm` 0.45.4 + `pg` 8.23 (et `drizzle-kit` 0.31.11 en développement), `class-validator`, `class-transformer`, `argon2`, `bullmq`, `@aws-sdk/client-s3`, `file-type` (détection par octets magiques), `pdfjs-dist` (extraction côté worker), `nodemailer`, `pino` / `nestjs-pino` (journaux structurés), `@anthropic-ai/sdk` et/ou `openai` (selon le fournisseur retenu).
+`@nestjs/{core,common,platform-express,config,swagger,throttler,schedule}` 12.x, `drizzle-orm` 0.45.4 + `pg` 8.23 (et `drizzle-kit` 0.31.11 en développement), `zod`, `argon2`, `bullmq`, `@aws-sdk/client-s3`, `file-type` (détection par octets magiques), `pdfjs-dist` (extraction côté worker), `nodemailer`, `pino` / `nestjs-pino` (journaux structurés), `helmet`, `ioredis`, `@nestjs/terminus` (sondes de santé), `@anthropic-ai/sdk` et/ou `openai` (selon le fournisseur retenu).
 
 ### Outils système (image worker)
 `ocrmypdf`, `tesseract-ocr-fra`, `tesseract-ocr-eng`, `poppler-utils`, `libreoffice-core-nogui` (avec `libreoffice-writer-nogui`).

@@ -2,6 +2,23 @@
 
 NestJS 12, TypeScript 6, ESM, Node.js 24, PostgreSQL (pgvector) via Drizzle ORM.
 
+## Socle HTTP
+
+| Élément | Comportement |
+|---|---|
+| Préfixe | Toutes les routes sous `/api`. |
+| Documentation | Swagger sur `/api/docs`, OpenAPI sur `/api/openapi.json` (désactivés par défaut en production). |
+| Santé | `/api/health/live` (le processus répond) et `/api/health/ready` (PostgreSQL et Redis joignables, 503 sinon). |
+| Erreurs | Format unique `{ statusCode, code, message, details?, requestId }`, messages en français. Les erreurs de contraintes PostgreSQL deviennent des 409/422 avec le nom de la contrainte, jamais le SQL. Aucune pile d'appels ni détail interne n'est renvoyé. |
+| Erreurs métier | Lever `AppException(statut, CODE, 'Message en français.')` : le code et le message sont transmis tels quels. Toute autre exception reçoit un message générique. |
+| Validation | Schémas Zod sur les paramètres : `@Body({ schema })`, `@Query({ schema })`, `@Param('id', { schema })`. Erreurs `VALIDATION_ERROR` détaillées champ par champ. |
+| Journaux | JSON (pino), lisibles en développement. Identifiant de requête dans `X-Request-Id` (repris de Nginx s'il est sûr). Ni cookies, ni en-tête `Authorization`, ni corps de requête, ni IP client. |
+| Sécurité HTTP | helmet (CSP stricte, `frame-ancestors 'none'`, `nosniff`, `no-referrer`), `X-Powered-By` retiré, CORS fermé par défaut, corps JSON limité (`JSON_BODY_LIMIT`). HSTS posé par Nginx. |
+| Limitation | `RATE_LIMIT_PER_MINUTE` requêtes par minute et par IP, compteurs partagés dans Redis ; repli en mémoire si Redis est indisponible. `@Throttle()` pour des limites plus strictes, `@SkipThrottle()` pour les exclure. |
+| Configuration | Variables validées au démarrage (`src/config/env.ts`) ; en cas d'erreur, la liste des variables fautives s'affiche sans leurs valeurs. En production, l'API refuse de se connecter avec le rôle propriétaire ou superutilisateur. |
+
+Tests : `npm test` (unitaires), `npm run test:e2e` (application réelle, PostgreSQL et Redis requis).
+
 ## Base de données
 
 | Commande | Rôle |

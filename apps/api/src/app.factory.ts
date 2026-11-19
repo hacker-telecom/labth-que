@@ -1,0 +1,75 @@
+import { readFileSync } from 'node:fs';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import type { INestApplication } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { Logger } from 'nestjs-pino';
+import { AppModule, type AppModuleOptions } from './app.module.js';
+import { securityHeaders } from './common/http/security.js';
+import type { AppConfig } from './config/env.js';
+import { resolveRequestId } from './infra/logging/logging.module.js';
+
+export const API_PREFIX = 'api';
+
+const { version } = JSON.parse(
+  readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
+) as { version: string };
+
+/**
+ * Construit l'application HTTP complète. Utilisé par `main.ts` ET par les
+ * tests de bout en bout, pour que les tests vérifient la configuration réelle.
+ */
+export async function createApp(
+  options: AppModuleOptions = {},
+): Promise<NestExpressApplication> {
+  const app = await NestFactory.create<NestExpressApplication>(
+    AppModule.forRoot(options),
+    { bufferLogs: true, bodyParser: false },
+  );
+  const config = app.get<ConfigService<AppConfig, true>>(ConfigService);
+
+  app.useLogger(app.get(Logger));
+  app.set('trust proxy', config.get('TRUST_PROXY', { infer: true }));
+  app.disable('x-powered-by');
+  // Identifiant attribué avant toute lecture du corps : même une requête
+  // mal formée reçoit une référence traçable dans les journaux.
+  app.use((req: IncomingMessage & { id?: string }, res: ServerResponse, next: () => void) => {
+    req.id = resolveRequestId(req, res);
+    next();
+  });
+  app.use(securityHeaders());
+  app.useBodyParser('json', { limit: config.get('JSON_BODY_LIMIT', { infer: true }) });
+
+  const origins = config.get('CORS_ORIGINS', { infer: true });
+  if (origins.length > 0) {
+    app.enableCors({ origin: origins, credentials: true });
+  }
+
+  app.setGlobalPrefix(API_PREFIX);
+  app.enableShutdownHooks();
+
+  if (config.get('SWAGGER_ENABLED', { infer: true })) {
+    setupSwagger(app);
+  }
+  return app;
+}
+
+function setupSwagger(app: INestApplication): void {
+  const document = SwaggerModule.createDocument(
+    app,
+    new DocumentBuilder()
+      .setTitle('AUBE NOUVELLE ARCHIVES — API')
+      .setDescription(
+        'API de la bibliothèque numérique de l’Université Aube Nouvelle. ' +
+          'Toutes les erreurs suivent le format { statusCode, code, message, details?, requestId }.',
+      )
+      .setVersion(version)
+      .build(),
+  );
+  SwaggerModule.setup(`${API_PREFIX}/docs`, app, document, {
+    jsonDocumentUrl: `${API_PREFIX}/openapi.json`,
+    customSiteTitle: 'AUBE NOUVELLE ARCHIVES — API',
+  });
+}

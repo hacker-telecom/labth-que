@@ -1,10 +1,68 @@
-import { Module } from '@nestjs/common';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
+import { type DynamicModule, Module, type ModuleMetadata } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { APP_FILTER, APP_GUARD, APP_PIPE } from '@nestjs/core';
+import { TerminusModule } from '@nestjs/terminus';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import type { Redis } from 'ioredis';
+import { AllExceptionsFilter } from './common/errors/all-exceptions.filter.js';
+import { DEFAULTS_BY_STATUS } from './common/errors/error-codes.js';
+import { createValidationPipe } from './common/validation/validation.js';
+import { type AppConfig, validateEnv } from './config/env.js';
+import { DatabaseModule } from './infra/database/database.module.js';
+import { LoggingModule } from './infra/logging/logging.module.js';
+import { REDIS, RedisModule } from './infra/redis/redis.module.js';
+import { RedisThrottlerStorage } from './infra/throttling/redis-throttler.storage.js';
+import { HealthController } from './modules/health/health.controller.js';
 
-@Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
-})
-export class AppModule {}
+export interface AppModuleOptions {
+  /** Modules supplémentaires (utilisé par les tests de bout en bout). */
+  imports?: ModuleMetadata['imports'];
+}
+
+@Module({})
+export class AppModule {
+  /**
+   * Module dynamique : la configuration est lue et validée à l'appel de
+   * forRoot(), ce qui permet aux tests de démarrer l'application avec
+   * d'autres variables d'environnement.
+   */
+  static forRoot(options: AppModuleOptions = {}): DynamicModule {
+    return {
+      module: AppModule,
+      imports: [
+        ConfigModule.forRoot({
+          isGlobal: true,
+          cache: true,
+          // .env du dossier courant, puis celui de la racine du dépôt (développement).
+          envFilePath: ['.env', '../../.env'],
+          validate: validateEnv,
+        }),
+        LoggingModule,
+        DatabaseModule,
+        RedisModule,
+        TerminusModule,
+        ThrottlerModule.forRootAsync({
+          inject: [ConfigService, REDIS],
+          useFactory: (config: ConfigService<AppConfig, true>, redis: Redis) => ({
+            throttlers: [
+              {
+                name: 'default',
+                ttl: 60_000,
+                limit: config.get('RATE_LIMIT_PER_MINUTE', { infer: true }),
+              },
+            ],
+            storage: new RedisThrottlerStorage(redis),
+            errorMessage: DEFAULTS_BY_STATUS[429].message,
+          }),
+        }),
+        ...(options.imports ?? []),
+      ],
+      controllers: [HealthController],
+      providers: [
+        { provide: APP_PIPE, useFactory: createValidationPipe },
+        { provide: APP_FILTER, useClass: AllExceptionsFilter },
+        { provide: APP_GUARD, useClass: ThrottlerGuard },
+      ],
+    };
+  }
+}

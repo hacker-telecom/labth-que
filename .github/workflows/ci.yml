@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   api:
-    name: API — typage, lint, tests unitaires et base de données
+    name: API — typage, lint, tests unitaires, base de données et bout en bout
     runs-on: ubuntu-24.04
     services:
       # Même famille d'image qu'en production (PostgreSQL 17 + pgvector).
@@ -22,6 +22,12 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U postgres"
           --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       TEST_PG_HOST: localhost
       TEST_PG_PORT: '5432'
@@ -29,6 +35,7 @@ jobs:
       TEST_PG_ADMIN_PASSWORD: postgres
       AUBE_OWNER_PASSWORD: ci_owner_pw
       AUBE_APP_PASSWORD: ci_app_pw
+      TEST_REDIS_URL: redis://localhost:6379/15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -42,6 +49,7 @@ jobs:
       - run: npm run lint -w @aube/api
       - run: npm test -w @aube/api
       - run: npm run test:db -w @aube/api
+      - run: npm run test:e2e -w @aube/api
       - name: Pas de dérive entre le schéma et les migrations
         working-directory: apps/api
         run: |

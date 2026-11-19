@@ -2,7 +2,7 @@
 
 Bibliothèque numérique universitaire de l'Université Aube Nouvelle (U-AUBEN) : anciens sujets de devoirs, examens, TP, TD et leurs corrigés, avec recherche plein texte, recherche sémantique et assistant pédagogique.
 
-> **État : en développement.** Phase 2 sur 11 terminée (base de données). Rien n'est encore déployable. Suivi détaillé : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+> **État : en développement.** Phases 1 à 3 sur 11 terminées (architecture, base de données, socle de l'API). Rien n'est encore déployable. Suivi détaillé : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Structure
 
@@ -15,7 +15,7 @@ docs/         Architecture et documentation
 
 ## Démarrage (développement)
 
-Prérequis : Node.js 24 (npm 11), PostgreSQL 16 ou 17 avec les extensions pgvector, unaccent, pg_trgm et citext.
+Prérequis : Node.js 24 (npm 11), PostgreSQL 16 ou 17 avec les extensions pgvector, unaccent, pg_trgm et citext, Redis 7.
 
 ```bash
 npm ci
@@ -31,4 +31,8 @@ npm run db:seed:system -w @aube/api
 npm run db:seed:demo -w @aube/api     # facultatif : structure d'exemple marquée [DÉMO]
 
 npm run test:db -w @aube/api          # tests d'intégration de la base
+npm run test:e2e -w @aube/api         # tests de bout en bout de l'API (PostgreSQL + Redis)
+
+npm run start:dev -w @aube/api        # API sur http://localhost:3000/api
+                                      # documentation : http://localhost:3000/api/docs
 ```

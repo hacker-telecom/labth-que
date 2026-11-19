@@ -1,0 +1,53 @@
+import { validateEnv } from './env.js';
+
+const base = {
+  DATABASE_URL: 'postgres://aube_app:secret@localhost:5432/aube',
+  REDIS_URL: 'redis://localhost:6379',
+};
+
+describe('Configuration', () => {
+  it('applique les valeurs par défaut', () => {
+    const env = validateEnv(base);
+    expect(env.NODE_ENV).toBe('development');
+    expect(env.PORT).toBe(3000);
+    expect(env.TRUST_PROXY).toBe(1);
+    expect(env.CORS_ORIGINS).toEqual([]);
+    expect(env.SWAGGER_ENABLED).toBe(true);
+  });
+
+  it('désactive Swagger par défaut en production', () => {
+    expect(validateEnv({ ...base, NODE_ENV: 'production' }).SWAGGER_ENABLED).toBe(false);
+    expect(
+      validateEnv({ ...base, NODE_ENV: 'production', SWAGGER_ENABLED: 'true' }).SWAGGER_ENABLED,
+    ).toBe(true);
+  });
+
+  it('découpe la liste des origines CORS', () => {
+    expect(
+      validateEnv({ ...base, CORS_ORIGINS: 'https://a.bf, https://b.bf' }).CORS_ORIGINS,
+    ).toEqual(['https://a.bf', 'https://b.bf']);
+  });
+
+  it('refuse une configuration incomplète en listant les variables, sans leurs valeurs', () => {
+    expect(() => validateEnv({ DATABASE_URL: 'mysql://root:topsecret@h/db' })).toThrow(
+      /DATABASE_URL[\s\S]*REDIS_URL/,
+    );
+    try {
+      validateEnv({ DATABASE_URL: 'mysql://root:topsecret@h/db' });
+    } catch (error) {
+      expect((error as Error).message).not.toContain('topsecret');
+    }
+  });
+
+  it('refuse en production le rôle propriétaire ou superutilisateur pour l’API', () => {
+    for (const user of ['aube_owner', 'postgres']) {
+      expect(() =>
+        validateEnv({
+          ...base,
+          NODE_ENV: 'production',
+          DATABASE_URL: `postgres://${user}:x@db:5432/aube`,
+        }),
+      ).toThrow(/ne doit pas être utilisé par l'API en production/);
+    }
+  });
+});
