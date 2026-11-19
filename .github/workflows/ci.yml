@@ -56,3 +56,58 @@ jobs:
           npx drizzle-kit generate --name=drift_check | tee drift.log
           grep -q "No schema changes" drift.log
       - run: npm run build -w @aube/api
+      - name: Document OpenAPI et types du client web à jour
+        run: |
+          npm run openapi:export -w @aube/api
+          npm run generate -w @aube/openapi-types
+          git diff --exit-code -- apps/api/openapi.json apps/web/src/lib/api/schema.d.ts
+
+  web:
+    name: Portail — typage, lint, composants, build et bout en bout
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPASSWORD: postgres
+      POSTGRES_USER: postgres
+      AUBE_DB_NAME: aube
+      AUBE_OWNER_PASSWORD: ci_owner_pw
+      AUBE_APP_PASSWORD: ci_app_pw
+      E2E_DATABASE_URL: postgres://aube_app:ci_app_pw@localhost:5432/aube
+      E2E_REDIS_URL: redis://localhost:6379
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - run: npm run typecheck -w @aube/web
+      - run: npm run lint -w @aube/web
+      - run: npm test -w @aube/web
+      - run: npm run build -w @aube/web
+      - name: Base de données pour les tests de bout en bout
+        run: |
+          bash infra/postgres/init/01-roles-and-extensions.sh
+          DATABASE_MIGRATION_URL=postgres://aube_owner:ci_owner_pw@localhost:5432/aube npm run db:migrate -w @aube/api
+      - run: npm run build -w @aube/api
+      # Google Chrome est préinstallé sur les machines GitHub (canal « chrome » de Playwright).
+      - run: npm run test:e2e -w @aube/web

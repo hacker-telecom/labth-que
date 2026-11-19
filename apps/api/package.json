@@ -24,7 +24,8 @@
     "db:seed:system": "tsx src/database/seeds/system.ts",
     "db:seed:demo": "tsx src/database/seeds/demo.ts",
     "test:db": "vitest run --config ./vitest.config.db.ts",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "openapi:export": "nest build && node dist/scripts/export-openapi.js"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

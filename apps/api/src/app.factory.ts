@@ -7,6 +7,7 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { Logger } from 'nestjs-pino';
 import { AppModule, type AppModuleOptions } from './app.module.js';
+import { GLOBAL_ERROR_RESPONSES } from './common/http/openapi.js';
 import { securityHeaders } from './common/http/security.js';
 import type { AppConfig } from './config/env.js';
 import { resolveRequestId } from './infra/logging/logging.module.js';
@@ -56,8 +57,9 @@ export async function createApp(
   return app;
 }
 
-function setupSwagger(app: INestApplication): void {
-  const document = SwaggerModule.createDocument(
+/** Document OpenAPI de l'API (aussi exporté vers apps/api/openapi.json pour le client web). */
+export function buildOpenApiDocument(app: INestApplication) {
+  return SwaggerModule.createDocument(
     app,
     new DocumentBuilder()
       .setTitle('AUBE NOUVELLE ARCHIVES — API')
@@ -66,8 +68,13 @@ function setupSwagger(app: INestApplication): void {
           'Toutes les erreurs suivent le format { statusCode, code, message, details?, requestId }.',
       )
       .setVersion(version)
+      .addGlobalResponse(...GLOBAL_ERROR_RESPONSES)
       .build(),
   );
+}
+
+function setupSwagger(app: INestApplication): void {
+  const document = buildOpenApiDocument(app);
   SwaggerModule.setup(`${API_PREFIX}/docs`, app, document, {
     jsonDocumentUrl: `${API_PREFIX}/openapi.json`,
     customSiteTitle: 'AUBE NOUVELLE ARCHIVES — API',

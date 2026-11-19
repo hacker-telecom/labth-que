@@ -2,15 +2,16 @@
 
 Bibliothèque numérique universitaire de l'Université Aube Nouvelle (U-AUBEN) : anciens sujets de devoirs, examens, TP, TD et leurs corrigés, avec recherche plein texte, recherche sémantique et assistant pédagogique.
 
-> **État : en développement.** Phases 1 à 3 sur 11 terminées (architecture, base de données, socle de l'API). Rien n'est encore déployable. Suivi détaillé : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+> **État : en développement.** Phases 1 à 4 sur 11 terminées (architecture, base de données, socle de l'API, socle du portail). Rien n'est encore déployable. Suivi détaillé : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Structure
 
 ```
 apps/api/     API NestJS et worker (base de données, règles métier)
-apps/web/     Portail Next.js (à venir, phase 4)
+apps/web/     Portail Next.js 16 (public et administration)
+tools/        Génération des types du client web depuis l'OpenAPI de l'API
 infra/        Initialisation PostgreSQL ; Docker, Nginx et sauvegardes (à venir, phase 11)
-docs/         Architecture et documentation
+docs/         Architecture (ARCHITECTURE.md) et design system (DESIGN.md)
 ```
 
 ## Démarrage (développement)
@@ -35,4 +36,13 @@ npm run test:e2e -w @aube/api         # tests de bout en bout de l'API (PostgreS
 
 npm run start:dev -w @aube/api        # API sur http://localhost:3000/api
                                       # documentation : http://localhost:3000/api/docs
+npm run dev -w @aube/web              # portail sur http://localhost:3001 (administration : /admin)
 ```
+
+Après une modification des routes de l'API, régénérer le contrat du client web :
+
+```bash
+npm run openapi:export -w @aube/api && npm run generate -w @aube/openapi-types
+```
+
+Tests du portail : `npm test -w @aube/web` (composants) et `npm run test:e2e -w @aube/web` (Playwright avec le Google Chrome installé ; démarre l'API compilée et le build du portail, PostgreSQL et Redis requis).

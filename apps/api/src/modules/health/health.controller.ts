@@ -1,5 +1,6 @@
 import { Controller, Get, Inject, Logger } from '@nestjs/common';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { ERROR_BODY_SCHEMA } from '../../common/http/openapi.js';
 import {
   HealthCheck,
   HealthCheckService,
@@ -42,6 +43,16 @@ export class HealthController {
   }
 
   @Get('ready')
+  // Placé au-dessus de @HealthCheck() pour remplacer sa description du 503 :
+  // le filtre d'erreurs renvoie le format commun, sondes dans `details`.
+  @ApiResponse(
+    {
+      status: 503,
+      description: 'Au moins une dépendance est injoignable (état des sondes dans `details`).',
+      schema: ERROR_BODY_SCHEMA,
+    },
+    { overrideExisting: true },
+  )
   @HealthCheck()
   @ApiOperation({
     summary: 'Le service peut traiter des requêtes : PostgreSQL et Redis joignables (503 sinon).',

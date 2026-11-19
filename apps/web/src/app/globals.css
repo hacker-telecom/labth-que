@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+/*
+ * Jetons du design system — voir docs/DESIGN.md.
+ * Les noms sont en français et décrivent un rôle, pas une teinte.
+ */
+@theme {
+  --color-encre: #102a5c;        /* bleu profond : titres, actions, liens */
+  --color-encre-fonce: #0b1f47;  /* survol des actions */
+  --color-nuit: #0a1a3a;         /* administration, pied de page */
+  --color-nuit-clair: #16295a;   /* survol sur fond nuit */
+  --color-papier: #ffffff;       /* fond */
+  --color-brume: #f3f6fb;        /* surfaces secondaires */
+  --color-trait: #d6deeb;        /* filets et bordures */
+  --color-aube: #e8a33d;         /* accent discret, jamais pour du texte sur fond clair */
+  --color-texte: #1a2333;
+  --color-texte-doux: #566174;
+  --color-succes: #1e7a4c;
+  --color-succes-fond: #e8f4ee;
+  --color-erreur: #b42318;
+  --color-erreur-fond: #fdecea;
+  --color-attention: #8a5a00;
+  --color-attention-fond: #fdf3e1;
+
+  --font-serif: 'Source Serif 4 Variable', 'Source Serif Pro', Georgia, serif;
+  --font-sans: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', system-ui, sans-serif;
+
+  /* Échelle typographique (rapport 1,25), en rem. */
+  --text-petit: 0.875rem;
+  --text-petit--line-height: 1.45;
+  --text-corps: 1rem;
+  --text-corps--line-height: 1.6;
+  --text-intro: 1.1875rem;
+  --text-intro--line-height: 1.55;
+  --text-titre-4: 1.25rem;
+  --text-titre-4--line-height: 1.35;
+  --text-titre-3: 1.5625rem;
+  --text-titre-3--line-height: 1.25;
+  --text-titre-2: 1.953rem;
+  --text-titre-2--line-height: 1.2;
+  --text-titre-1: 2.441rem;
+  --text-titre-1--line-height: 1.12;
+  --text-affiche: 3.052rem;
+  --text-affiche--line-height: 1.05;
+
+  --radius-doux: 0.25rem;
+  --radius-fiche: 0.125rem;
+
+  /* Unique ombre du système : la fiche posée sur la page. */
+  --shadow-fiche: 0 1px 0 #d6deeb, 0 12px 28px -14px rgb(16 42 92 / 0.28);
+}
+
+@layer base {
+  html {
+    color: var(--color-texte);
+    background: var(--color-papier);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    color: var(--color-encre);
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  /* Focus clavier toujours visible, contrasté sur fond clair comme sur fond nuit. */
+  :focus-visible {
+    outline: 2px solid var(--color-encre);
+    outline-offset: 2px;
+  }
+  .surface-nuit :focus-visible {
+    outline-color: var(--color-aube);
+  }
+
+  ::selection {
+    background: #c9d6ee;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

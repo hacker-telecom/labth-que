@@ -11,6 +11,9 @@
 | Tests de l'API | Jest | **Vitest** | Outil par défaut du squelette officiel NestJS 12 (projet ESM). |
 | Validation | class-validator | **Zod 4** via `StandardSchemaValidationPipe` | Mécanisme natif de NestJS 12 ; Swagger 12 convertit les schémas Zod en OpenAPI. |
 | Limitation des requêtes | stockage Redis | stockage Redis **écrit dans le projet** (script Lua atomique), repli en mémoire si Redis tombe | Le paquet communautaire existant ne déclare pas la compatibilité avec NestJS 12. |
+| Composants d'interface | shadcn/ui (CLI) | composants **écrits dans le projet** sur Radix (`radix-ui`) et `class-variance-authority` | Même approche que shadcn/ui, sans dépendre de son registre en ligne. Voir `docs/DESIGN.md`. |
+| Types du client web | openapi-typescript dans le portail | outil isolé **`tools/openapi-types`** | openapi-typescript 7 exige TypeScript 5 ; l'isoler évite de forcer l'installation dans le portail, qui utilise TypeScript 6. |
+| Polices | — | **auto-hébergées** (fontsource) | Aucun appel à Google Fonts. Pas de dépendance externe au chargement des pages. |
 | Tronc commun | question ouverte | **pris en charge** | Catalogue `subjects` et rattachement par `subject_offerings` (matière, filière, semestre). |
 | Embeddings | dimension selon fournisseur | **1024** | Dimension commune à OpenAI text-embedding-3 (paramètre `dimensions`), Mistral `mistral-embed`, bge-m3 et multilingual-e5-large : le fournisseur peut être choisi plus tard. |
 | Fichiers | colonnes dans `document_versions` | table **`files`** | Un seul pipeline (antivirus, extraction, OCR) pour les sujets et les pièces jointes de corrigés. |

@@ -3,7 +3,8 @@
   "private": true,
   "description": "Bibliothèque numérique universitaire de l'Université Aube Nouvelle",
   "workspaces": [
-    "apps/*"
+    "apps/*",
+    "tools/*"
   ],
   "engines": {
     "node": ">=24.0.0"

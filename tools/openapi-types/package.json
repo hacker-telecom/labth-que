@@ -1,0 +1,13 @@
+{
+  "name": "@aube/openapi-types",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Génère les types TypeScript du client web à partir du document OpenAPI de l'API. Isolé car openapi-typescript 7 exige TypeScript 5.",
+  "scripts": {
+    "generate": "openapi-typescript ../../apps/api/openapi.json --output ../../apps/web/src/lib/api/schema.d.ts"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  }
+}
