@@ -44,9 +44,30 @@ export const envSchema = z
       .default('1mb'),
     /** Requêtes autorisées par minute et par adresse IP (limite générale). */
     RATE_LIMIT_PER_MINUTE: z.coerce.number().int().min(1).default(300),
+
+    /** Origine publique du portail (ex. https://archives.aube-nouvelle.bf) : contrôle CSRF. */
+    APP_ORIGIN: z.url({ protocol: /^https?$/ }).optional(),
+    /** Sel secret pour hacher les adresses IP (journaux, signalements). 32 caractères au moins. */
+    IP_HASH_SALT: z.string().min(32, '32 caractères au moins').optional(),
+    /** Échecs de connexion tolérés par compte et par adresse IP, sur 15 minutes. */
+    LOGIN_MAX_FAILURES: z.coerce.number().int().min(1).max(100).default(10),
+    /** Tentatives de connexion par adresse IP sur 15 minutes (large : NAT du campus). */
+    LOGIN_RATE_LIMIT_PER_IP: z.coerce.number().int().min(1).default(100),
+    /** Durée d'inactivité au-delà de laquelle une session expire (jours). */
+    SESSION_IDLE_DAYS: z.coerce.number().int().min(1).max(90).default(7),
+    /** Durée de vie maximale d'une session, même active (jours). */
+    SESSION_MAX_DAYS: z.coerce.number().int().min(1).max(365).default(30),
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV !== 'production') return;
+    for (const key of ['APP_ORIGIN', 'IP_HASH_SALT'] as const) {
+      if (!env[key]) {
+        ctx.addIssue({ code: 'custom', path: [key], message: 'obligatoire en production' });
+      }
+    }
+    if (env.APP_ORIGIN && !env.APP_ORIGIN.startsWith('https://')) {
+      ctx.addIssue({ code: 'custom', path: ['APP_ORIGIN'], message: 'doit être en HTTPS en production' });
+    }
     const user = decodeURIComponent(new URL(env.DATABASE_URL).username);
     if (FORBIDDEN_RUNTIME_DB_USERS.has(user)) {
       ctx.addIssue({
@@ -56,10 +77,18 @@ export const envSchema = z
       });
     }
   })
-  .transform((env) => ({
-    ...env,
-    SWAGGER_ENABLED: env.SWAGGER_ENABLED ?? env.NODE_ENV !== 'production',
-  }));
+  .transform((env) => {
+    const isProduction = env.NODE_ENV === 'production';
+    return {
+      ...env,
+      SWAGGER_ENABLED: env.SWAGGER_ENABLED ?? !isProduction,
+      APP_ORIGIN: (env.APP_ORIGIN ?? 'http://localhost:3001').replace(/\/$/, ''),
+      // Hors production uniquement (la production l'exige, voir ci-dessus).
+      IP_HASH_SALT: env.IP_HASH_SALT ?? 'developpement-uniquement-sel-non-secret-0000',
+      /** Cookies `Secure` et préfixe `__Host-` : HTTPS obligatoire. */
+      SECURE_COOKIES: isProduction,
+    };
+  });
 
 export type AppConfig = z.output<typeof envSchema>;
 

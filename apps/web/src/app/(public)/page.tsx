@@ -1,10 +1,12 @@
 import { ChevronRight } from 'lucide-react';
+import { Suspense } from 'react';
 import { ArchiveSheet } from '@/components/archive/archive-sheet';
 import {
   CorrectionBadge,
   type CorrectionCategory,
   correctionCategories,
 } from '@/components/archive/correction-badge';
+import { AcademicDirectory } from '@/components/public/academic-directory';
 
 const classificationPath = [
   { name: 'Faculté ou école', hint: 'l’établissement qui organise l’enseignement' },
@@ -51,7 +53,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="classement" className="mx-auto max-w-6xl px-5 py-14 sm:px-8 md:py-16">
+      <section aria-labelledby="filieres" className="mx-auto max-w-6xl px-5 py-14 sm:px-8 md:py-16">
+        <h2 id="filieres" className="text-titre-2 font-semibold">
+          Parcourir les filières
+        </h2>
+        <p className="mt-3 mb-8 max-w-[60ch] text-texte-doux">
+          Choisissez votre filière pour voir ses niveaux, ses semestres et ses matières.
+        </p>
+        <Suspense fallback={<p aria-busy="true" className="text-texte-doux">Chargement des filières…</p>}>
+          <AcademicDirectory />
+        </Suspense>
+      </section>
+
+      <section aria-labelledby="classement" className="border-t border-trait">
+        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 md:py-16">
         <h2 id="classement" className="text-titre-2 font-semibold">
           Retrouver un sujet en suivant votre parcours
         </h2>
@@ -71,6 +86,7 @@ export default function HomePage() {
             </li>
           ))}
         </ol>
+        </div>
       </section>
 
       <section aria-labelledby="corriges" className="border-t border-trait bg-brume">

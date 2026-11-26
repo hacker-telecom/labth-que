@@ -1,13 +1,33 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { type ReactNode, Suspense } from 'react';
 import { AdminNav } from '@/components/admin/admin-nav';
+import { LogoutButton } from '@/components/admin/logout-button';
 import { Logotype } from '@/components/layout/site-header';
+import { getCurrentUser } from '@/lib/auth';
 
 export const metadata: Metadata = {
   title: { default: 'Administration', template: '%s | Administration' },
   robots: { index: false, follow: false },
 };
+
+/** Navigation et identité de l'utilisateur (lues à la requête). */
+async function AdminSession() {
+  const user = await getCurrentUser();
+  if (!user) return null;
+  return (
+    <>
+      <AdminNav permissions={user.permissions} />
+      <div className="mt-6 border-t border-nuit-clair pt-4 lg:mt-10">
+        <p className="text-petit font-semibold text-papier">
+          {user.firstName} {user.lastName}
+        </p>
+        <p className="mb-3 truncate text-petit text-[#c3cde0]">{user.email}</p>
+        <LogoutButton />
+      </div>
+    </>
+  );
+}
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
@@ -28,7 +48,9 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
             Voir le site public
           </Link>
         </div>
-        <AdminNav />
+        <Suspense>
+          <AdminSession />
+        </Suspense>
       </aside>
       <main id="contenu-admin" className="min-w-0 px-5 py-8 sm:px-8 lg:px-12 lg:py-10">
         {children}

@@ -20,6 +20,7 @@ export async function startApp(
     REDIS_URL: TEST_REDIS_URL,
     JSON_BODY_LIMIT: '2kb',
     SWAGGER_ENABLED: 'true',
+    LOGIN_RATE_LIMIT_PER_IP: '1000',
     ...overrides,
   };
   for (const [key, value] of Object.entries(values)) {

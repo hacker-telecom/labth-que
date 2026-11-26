@@ -10,7 +10,8 @@ import { ErrorCode } from './error-codes.js';
 export class AppException extends HttpException {
   constructor(
     status: number,
-    public readonly code: ErrorCode | string,
+    /** Code de ErrorCode ou code métier stable (ex. INVALID_CREDENTIALS). */
+    public readonly code: string,
     message: string,
     public readonly details?: unknown,
   ) {

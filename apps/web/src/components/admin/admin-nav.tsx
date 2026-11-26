@@ -1,26 +1,28 @@
 'use client';
 
-import { LayoutDashboard } from 'lucide-react';
+import { Building2, LayoutDashboard } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
 /**
- * Entrées de navigation de l'administration. Une entrée n'apparaît ici que
- * lorsque son module est réellement disponible : pas de lien vers une page vide.
+ * Entrées de navigation de l'administration. Une entrée n'apparaît que si
+ * son module existe ET si l'utilisateur a la permission correspondante.
  */
-const items: { href: string; label: string; icon: ReactNode }[] = [
+const items: { href: string; label: string; icon: ReactNode; permission?: string }[] = [
   { href: '/admin', label: 'Tableau de bord', icon: <LayoutDashboard aria-hidden /> },
+  { href: '/admin/structure', label: 'Structure universitaire', icon: <Building2 aria-hidden />, permission: 'academic.manage' },
 ];
 
-export function AdminNav() {
+export function AdminNav({ permissions }: { permissions: string[] }) {
   const pathname = usePathname();
+  const visible = items.filter((item) => !item.permission || permissions.includes(item.permission));
   return (
     <nav aria-label="Administration">
       <ul className="flex gap-1 overflow-x-auto lg:flex-col">
-        {items.map((item) => {
-          const active = pathname === item.href;
+        {visible.map((item) => {
+          const active = item.href === '/admin' ? pathname === '/admin' : pathname.startsWith(item.href);
           return (
             <li key={item.href}>
               <Link

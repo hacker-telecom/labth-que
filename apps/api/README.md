@@ -19,6 +19,24 @@ NestJS 12, TypeScript 6, ESM, Node.js 24, PostgreSQL (pgvector) via Drizzle ORM.
 
 Tests : `npm test` (unitaires), `npm run test:e2e` (application réelle, PostgreSQL et Redis requis).
 
+## Authentification et permissions
+
+| Élément | Fonctionnement |
+|---|---|
+| Mots de passe | Argon2id natif de Node.js 24 (`crypto.argon2`), paramètres OWASP (19 Mio, 2 passes), format PHC standard. Mise à niveau automatique à la connexion si les paramètres sont renforcés. |
+| Sessions | Jeton aléatoire de 256 bits dans un cookie `httpOnly`, `SameSite=Lax` (`__Host-aube_session` et `Secure` en production). La base ne garde que son empreinte SHA-256. Expiration après `SESSION_IDLE_DAYS` d'inactivité, au plus `SESSION_MAX_DAYS` ; révocation immédiate (déconnexion, compte suspendu). |
+| CSRF | « Fetch Metadata » (`Sec-Fetch-Site`) puis en-tête `Origin` comparé à `APP_ORIGIN` pour toute requête qui modifie des données. |
+| Connexion | Même réponse pour une adresse inconnue et un mauvais mot de passe, en temps comparable. Blocage après `LOGIN_MAX_FAILURES` échecs par compte **et** par adresse IP (un campus derrière une seule IP n'est pas bloqué en entier), plus une limite large par IP. |
+| Permissions | `@RequirePermissions('academic.manage')` sur un contrôleur ou une route : 401 sans session, 403 sans permission. Catalogue : `src/modules/rbac/permissions.ts`. Une route sans décorateur est publique. |
+| Journal | `AuditService.record(…, tx)` dans la transaction de l'opération : connexions, déconnexions, toute modification de la structure (état avant et après). |
+| Premier administrateur | `npm run admin:create -- --email … --first-name … --last-name …` (mot de passe sans écho, ou `AUBE_ADMIN_PASSWORD`). En production : `node dist/scripts/create-admin.js` avec les mêmes options. |
+
+## Structure universitaire
+
+- Public : `GET /api/academic/tree` (établissements et filières visibles), `GET /api/academic/programs/:faculte/:filiere` (niveaux, semestres, matières).
+- Administration (`academic.manage`) : `GET /api/admin/academic/structure`, création et modification par type, `POST …/:type/:id/archive|restore`, `GET …/:type/:id/impact`, `DELETE …/:type/:id`.
+- Suppression : refusée (`409 DELETE_BLOCKED`, analyse d'impact dans `details`) si un sujet perdait son classement ; une matière de tronc commun encore rattachée ailleurs ne bloque pas. Les rattachements de matières sont supprimés avec l'élément. L'archivage reste toujours possible.
+
 ## Base de données
 
 | Commande | Rôle |

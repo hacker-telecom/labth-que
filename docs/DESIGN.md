@@ -51,6 +51,9 @@ Les deux sont auto-hébergées (paquets fontsource) : aucun appel à un service 
 | `StatusPill` | `components/ui/status.tsx` | Icône et libellé obligatoires. |
 | `ArchiveSheet` | `components/archive/archive-sheet.tsx` | Fiche d'archive (vierge ou renseignée). |
 | `CorrectionBadge` | `components/archive/correction-badge.tsx` | Provenance d'un corrigé : officielle (pleine, encre), validée par un enseignant (succès), communautaire non vérifiée (pointillés), IA (pointillés, attention). Les libellés suivent l'énumération `correction_category` de la base. |
+| `Field`, `Input`, `Select`, `Textarea`, `FormError` | `components/ui/form.tsx` | Libellé associé, aide et erreur reliées au champ (`aria-describedby`), état invalide annoncé (`aria-invalid`). Listes déroulantes natives : les plus fiables sur mobile. |
+| `Dialog` | `components/ui/dialog.tsx` | Radix : focus piégé, Échap, titre annoncé. Sur mobile, s'ouvre en bas de l'écran ; double filet de la fiche en haut. |
+| `ActionsMenu` | `components/ui/menu.tsx` | Menu « … » des lignes d'administration, navigable au clavier. Actions destructrices en rouge, toujours suivies d'une confirmation qui montre les conséquences. |
 
 Les composants suivent l'approche de shadcn/ui : écrits dans le projet, construits sur les primitives Radix (paquet `radix-ui`) et `class-variance-authority`. Le registre en ligne de shadcn n'est pas utilisé.
 
@@ -66,3 +69,4 @@ Les composants suivent l'approche de shadcn/ui : écrits dans le projet, constru
 - Focus clavier visible partout ; lien « Aller au contenu ».
 - Mouvements réduits si l'utilisateur le demande (`prefers-reduced-motion`).
 - Pages d'erreur et 404 en français, avec une action pour repartir.
+- Après chaque action d'administration, un message de confirmation est annoncé (`<output aria-live="polite">`), avec le nom de l'élément.

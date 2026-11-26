@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import type { Express } from 'express';
 import type { INestApplication } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import cookieParser from 'cookie-parser';
 import { Logger } from 'nestjs-pino';
 import { AppModule, type AppModuleOptions } from './app.module.js';
 import { GLOBAL_ERROR_RESPONSES } from './common/http/openapi.js';
@@ -34,6 +36,7 @@ export async function createApp(
   app.useLogger(app.get(Logger));
   app.set('trust proxy', config.get('TRUST_PROXY', { infer: true }));
   app.disable('x-powered-by');
+  (app.getHttpAdapter().getInstance() as Express).locals.loginRateLimitPerIp = config.get('LOGIN_RATE_LIMIT_PER_IP', { infer: true });
   // Identifiant attribué avant toute lecture du corps : même une requête
   // mal formée reçoit une référence traçable dans les journaux.
   app.use((req: IncomingMessage & { id?: string }, res: ServerResponse, next: () => void) => {
@@ -42,6 +45,7 @@ export async function createApp(
   });
   app.use(securityHeaders());
   app.useBodyParser('json', { limit: config.get('JSON_BODY_LIMIT', { infer: true }) });
+  app.use(cookieParser());
 
   const origins = config.get('CORS_ORIGINS', { infer: true });
   if (origins.length > 0) {
@@ -69,6 +73,7 @@ export function buildOpenApiDocument(app: INestApplication) {
       )
       .setVersion(version)
       .addGlobalResponse(...GLOBAL_ERROR_RESPONSES)
+      .addCookieAuth('aube_session', { type: 'apiKey', in: 'cookie', description: 'Session (préfixe __Host- en production).' })
       .build(),
   );
 }

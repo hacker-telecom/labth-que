@@ -38,6 +38,353 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ouvre une session (cookie httpOnly). */
+        post: operations["AuthController_login"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ferme la session courante. */
+        post: operations["AuthController_logout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Utilisateur connecté, avec ses rôles et permissions. */
+        get: operations["AuthController_me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/academic/tree": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Établissements et leurs filières, pour les menus et filtres. */
+        get: operations["AcademicPublicController_tree"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/academic/programs/{facultySlug}/{programSlug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Une filière : ses niveaux, semestres et matières. */
+        get: operations["AcademicPublicController_program"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/academic/structure": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Toute la structure, éléments désactivés et archivés compris. */
+        get: operations["AcademicAdminController_snapshot"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/academic/faculties": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AcademicAdminController_createFaculty"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/academic/faculties/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["AcademicAdminController_updateFaculty"];
+        trace?: never;
+    };
+    "/api/admin/academic/programs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AcademicAdminController_createProgram"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/academic/programs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["AcademicAdminController_updateProgram"];
+        trace?: never;
+    };
+    "/api/admin/academic/levels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AcademicAdminController_createLevel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/academic/levels/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["AcademicAdminController_updateLevel"];
+        trace?: never;
+    };
+    "/api/admin/academic/semesters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AcademicAdminController_createSemester"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/academic/semesters/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["AcademicAdminController_updateSemester"];
+        trace?: never;
+    };
+    "/api/admin/academic/subjects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AcademicAdminController_createSubject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/academic/subjects/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["AcademicAdminController_updateSubject"];
+        trace?: never;
+    };
+    "/api/admin/academic/offerings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rattache une matière à une filière pour un semestre (tronc commun : plusieurs rattachements). */
+        post: operations["AcademicAdminController_createOffering"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/academic/{entity}/{id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Archive l’élément : il disparaît des menus, rien n’est supprimé. */
+        post: operations["AcademicAdminController_archive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/academic/{entity}/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sort l’élément des archives et le réactive. */
+        post: operations["AcademicAdminController_restore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/academic/{entity}/{id}/impact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Conséquences d’une suppression, à montrer avant confirmation. */
+        get: operations["AcademicAdminController_impact"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/academic/{entity}/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Supprime définitivement, si aucun sujet ne perd son classement. */
+        delete: operations["AcademicAdminController_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -263,6 +610,2153 @@ export interface operations {
              *     Au moins une dépendance est injoignable (état des sondes dans `details`).
              */
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AuthController_login: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    email: string;
+                    password: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        email: string;
+                        firstName: string;
+                        lastName: string;
+                        roles: string[];
+                        permissions: string[];
+                        teacherVerified: boolean;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AuthController_logout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AuthController_me: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        email: string;
+                        firstName: string;
+                        lastName: string;
+                        roles: string[];
+                        permissions: string[];
+                        teacherVerified: boolean;
+                    };
+                };
+            };
+            /** @description Aucune session valide. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AcademicPublicController_tree: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        faculties: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "FACULTE" | "ECOLE" | "INSTITUT";
+                            name: string;
+                            shortName: string | null;
+                            slug: string;
+                            programs: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                code: string | null;
+                                slug: string;
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AcademicPublicController_program: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                facultySlug: string;
+                programSlug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        faculty: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            kind: "FACULTE" | "ECOLE" | "INSTITUT";
+                            name: string;
+                            shortName: string | null;
+                            slug: string;
+                        };
+                        program: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            code: string | null;
+                            slug: string;
+                            description: string | null;
+                        };
+                        levels: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            label: string;
+                            semesters: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                label: string;
+                                subjects: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    name: string;
+                                    code: string | null;
+                                    slug: string;
+                                }[];
+                            }[];
+                        }[];
+                    };
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AcademicAdminController_snapshot: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        faculties: {
+                            /** Format: uuid */
+                            id: string;
+                            isActive: boolean;
+                            /** Format: date-time */
+                            archivedAt: string | null;
+                            /** @enum {string} */
+                            kind: "FACULTE" | "ECOLE" | "INSTITUT";
+                            name: string;
+                            shortName: string | null;
+                            slug: string;
+                            description: string | null;
+                            sortOrder: number;
+                        }[];
+                        programs: {
+                            /** Format: uuid */
+                            id: string;
+                            isActive: boolean;
+                            /** Format: date-time */
+                            archivedAt: string | null;
+                            /** Format: uuid */
+                            facultyId: string;
+                            name: string;
+                            code: string | null;
+                            slug: string;
+                            description: string | null;
+                            sortOrder: number;
+                        }[];
+                        levels: {
+                            /** Format: uuid */
+                            id: string;
+                            isActive: boolean;
+                            /** Format: date-time */
+                            archivedAt: string | null;
+                            code: string;
+                            label: string;
+                            cycle: string | null;
+                            sortOrder: number;
+                        }[];
+                        semesters: {
+                            /** Format: uuid */
+                            id: string;
+                            isActive: boolean;
+                            /** Format: date-time */
+                            archivedAt: string | null;
+                            /** Format: uuid */
+                            levelId: string;
+                            code: string;
+                            label: string;
+                            sortOrder: number;
+                        }[];
+                        subjects: {
+                            /** Format: uuid */
+                            id: string;
+                            isActive: boolean;
+                            /** Format: date-time */
+                            archivedAt: string | null;
+                            name: string;
+                            code: string | null;
+                            slug: string;
+                            description: string | null;
+                        }[];
+                        offerings: {
+                            /** Format: uuid */
+                            id: string;
+                            isActive: boolean;
+                            /** Format: date-time */
+                            archivedAt: string | null;
+                            /** Format: uuid */
+                            subjectId: string;
+                            /** Format: uuid */
+                            programId: string;
+                            /** Format: uuid */
+                            semesterId: string;
+                        }[];
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AcademicAdminController_createFaculty: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    kind: "FACULTE" | "ECOLE" | "INSTITUT";
+                    name: string;
+                    shortName?: string | null;
+                    slug?: string;
+                    description?: string | null;
+                    /** @default 0 */
+                    sortOrder?: number;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        /** @enum {string} */
+                        kind: "FACULTE" | "ECOLE" | "INSTITUT";
+                        name: string;
+                        shortName: string | null;
+                        slug: string;
+                        description: string | null;
+                        sortOrder: number;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AcademicAdminController_updateFaculty: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    kind?: "FACULTE" | "ECOLE" | "INSTITUT";
+                    name?: string;
+                    shortName?: string | null;
+                    slug?: string;
+                    description?: string | null;
+                    /** @default 0 */
+                    sortOrder?: number;
+                    isActive?: boolean;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        /** @enum {string} */
+                        kind: "FACULTE" | "ECOLE" | "INSTITUT";
+                        name: string;
+                        shortName: string | null;
+                        slug: string;
+                        description: string | null;
+                        sortOrder: number;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AcademicAdminController_createProgram: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    facultyId: string;
+                    name: string;
+                    code?: string | null;
+                    slug?: string;
+                    description?: string | null;
+                    /** @default 0 */
+                    sortOrder?: number;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        /** Format: uuid */
+                        facultyId: string;
+                        name: string;
+                        code: string | null;
+                        slug: string;
+                        description: string | null;
+                        sortOrder: number;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AcademicAdminController_updateProgram: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    facultyId?: string;
+                    name?: string;
+                    code?: string | null;
+                    slug?: string;
+                    description?: string | null;
+                    /** @default 0 */
+                    sortOrder?: number;
+                    isActive?: boolean;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        /** Format: uuid */
+                        facultyId: string;
+                        name: string;
+                        code: string | null;
+                        slug: string;
+                        description: string | null;
+                        sortOrder: number;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AcademicAdminController_createLevel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    code: string;
+                    label: string;
+                    cycle?: string | null;
+                    /** @default 0 */
+                    sortOrder?: number;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        code: string;
+                        label: string;
+                        cycle: string | null;
+                        sortOrder: number;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AcademicAdminController_updateLevel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    code?: string;
+                    label?: string;
+                    cycle?: string | null;
+                    /** @default 0 */
+                    sortOrder?: number;
+                    isActive?: boolean;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        code: string;
+                        label: string;
+                        cycle: string | null;
+                        sortOrder: number;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AcademicAdminController_createSemester: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    levelId: string;
+                    code: string;
+                    label: string;
+                    /** @default 0 */
+                    sortOrder?: number;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        /** Format: uuid */
+                        levelId: string;
+                        code: string;
+                        label: string;
+                        sortOrder: number;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AcademicAdminController_updateSemester: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    levelId?: string;
+                    code?: string;
+                    label?: string;
+                    /** @default 0 */
+                    sortOrder?: number;
+                    isActive?: boolean;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        /** Format: uuid */
+                        levelId: string;
+                        code: string;
+                        label: string;
+                        sortOrder: number;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AcademicAdminController_createSubject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    code?: string | null;
+                    slug?: string;
+                    description?: string | null;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        name: string;
+                        code: string | null;
+                        slug: string;
+                        description: string | null;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AcademicAdminController_updateSubject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name?: string;
+                    code?: string | null;
+                    slug?: string;
+                    description?: string | null;
+                    isActive?: boolean;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        name: string;
+                        code: string | null;
+                        slug: string;
+                        description: string | null;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AcademicAdminController_createOffering: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: uuid */
+                    subjectId: string;
+                    /** Format: uuid */
+                    programId: string;
+                    /** Format: uuid */
+                    semesterId: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        /** Format: uuid */
+                        subjectId: string;
+                        /** Format: uuid */
+                        programId: string;
+                        /** Format: uuid */
+                        semesterId: string;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AcademicAdminController_archive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entity: "faculties" | "programs" | "levels" | "semesters" | "subjects" | "offerings";
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        /** @enum {string} */
+                        kind: "FACULTE" | "ECOLE" | "INSTITUT";
+                        name: string;
+                        shortName: string | null;
+                        slug: string;
+                        description: string | null;
+                        sortOrder: number;
+                    } | {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        /** Format: uuid */
+                        facultyId: string;
+                        name: string;
+                        code: string | null;
+                        slug: string;
+                        description: string | null;
+                        sortOrder: number;
+                    } | {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        code: string;
+                        label: string;
+                        cycle: string | null;
+                        sortOrder: number;
+                    } | {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        /** Format: uuid */
+                        levelId: string;
+                        code: string;
+                        label: string;
+                        sortOrder: number;
+                    } | {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        name: string;
+                        code: string | null;
+                        slug: string;
+                        description: string | null;
+                    } | {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        /** Format: uuid */
+                        subjectId: string;
+                        /** Format: uuid */
+                        programId: string;
+                        /** Format: uuid */
+                        semesterId: string;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AcademicAdminController_restore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entity: "faculties" | "programs" | "levels" | "semesters" | "subjects" | "offerings";
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        /** @enum {string} */
+                        kind: "FACULTE" | "ECOLE" | "INSTITUT";
+                        name: string;
+                        shortName: string | null;
+                        slug: string;
+                        description: string | null;
+                        sortOrder: number;
+                    } | {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        /** Format: uuid */
+                        facultyId: string;
+                        name: string;
+                        code: string | null;
+                        slug: string;
+                        description: string | null;
+                        sortOrder: number;
+                    } | {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        code: string;
+                        label: string;
+                        cycle: string | null;
+                        sortOrder: number;
+                    } | {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        /** Format: uuid */
+                        levelId: string;
+                        code: string;
+                        label: string;
+                        sortOrder: number;
+                    } | {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        name: string;
+                        code: string | null;
+                        slug: string;
+                        description: string | null;
+                    } | {
+                        /** Format: uuid */
+                        id: string;
+                        isActive: boolean;
+                        /** Format: date-time */
+                        archivedAt: string | null;
+                        /** Format: uuid */
+                        subjectId: string;
+                        /** Format: uuid */
+                        programId: string;
+                        /** Format: uuid */
+                        semesterId: string;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AcademicAdminController_impact: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entity: "faculties" | "programs" | "levels" | "semesters" | "subjects" | "offerings";
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        counts: {
+                            programs?: number;
+                            semesters?: number;
+                            offerings?: number;
+                            documents: number;
+                            orphanedDocuments: number;
+                        };
+                        canDelete: boolean;
+                        blockingReason: string | null;
+                        consequences: string[];
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    AcademicAdminController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entity: "faculties" | "programs" | "levels" | "semesters" | "subjects" | "offerings";
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Suppression bloquée (DELETE_BLOCKED, analyse d’impact dans details). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
                 headers: {
                     [name: string]: unknown;
                 };

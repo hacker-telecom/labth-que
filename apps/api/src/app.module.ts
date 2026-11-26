@@ -12,6 +12,11 @@ import { DatabaseModule } from './infra/database/database.module.js';
 import { LoggingModule } from './infra/logging/logging.module.js';
 import { REDIS, RedisModule } from './infra/redis/redis.module.js';
 import { RedisThrottlerStorage } from './infra/throttling/redis-throttler.storage.js';
+import { AcademicModule } from './modules/academic/academic.module.js';
+import { AuditModule } from './modules/audit/audit.service.js';
+import { AuthGuard } from './modules/auth/auth.guard.js';
+import { AuthModule } from './modules/auth/auth.module.js';
+import { CsrfGuard } from './modules/auth/csrf.guard.js';
 import { HealthController } from './modules/health/health.controller.js';
 
 export interface AppModuleOptions {
@@ -55,13 +60,19 @@ export class AppModule {
             errorMessage: DEFAULTS_BY_STATUS[429].message,
           }),
         }),
+        AuditModule,
+        AuthModule,
+        AcademicModule,
         ...(options.imports ?? []),
       ],
       controllers: [HealthController],
       providers: [
         { provide: APP_PIPE, useFactory: createValidationPipe },
         { provide: APP_FILTER, useClass: AllExceptionsFilter },
+        // Ordre d'exécution : limitation, origine (CSRF), puis session et permissions.
         { provide: APP_GUARD, useClass: ThrottlerGuard },
+        { provide: APP_GUARD, useClass: CsrfGuard },
+        { provide: APP_GUARD, useClass: AuthGuard },
       ],
     };
   }

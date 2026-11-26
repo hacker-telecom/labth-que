@@ -30,7 +30,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const http = host.switchToHttp();
     const request = http.getRequest<Request & { id?: unknown }>();
     const response = http.getResponse<Response>();
-    const requestId = request.id !== undefined ? String(request.id) : undefined;
+    const requestId = typeof request.id === 'string' ? request.id : undefined;
 
     const body: ErrorBody = { ...this.toBody(exception), requestId };
 

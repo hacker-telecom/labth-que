@@ -41,7 +41,8 @@ export const INTERNAL_ERROR_MESSAGE =
 /** Format unique des réponses d'erreur. */
 export interface ErrorBody {
   statusCode: number;
-  code: ErrorCode | string;
+  /** Code de ErrorCode, ou code métier propre à un module (ex. DELETE_BLOCKED). */
+  code: string;
   message: string;
   details?: unknown;
   requestId?: string;

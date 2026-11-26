@@ -81,14 +81,10 @@ jobs:
           --health-cmd "redis-cli ping"
           --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      PGHOST: localhost
-      PGPASSWORD: postgres
-      POSTGRES_USER: postgres
-      AUBE_DB_NAME: aube
+      E2E_PG_ADMIN_URL: postgres://postgres:postgres@localhost:5432/postgres
+      E2E_REDIS_URL: redis://localhost:6379/14
       AUBE_OWNER_PASSWORD: ci_owner_pw
       AUBE_APP_PASSWORD: ci_app_pw
-      E2E_DATABASE_URL: postgres://aube_app:ci_app_pw@localhost:5432/aube
-      E2E_REDIS_URL: redis://localhost:6379
       NEXT_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v4
@@ -104,10 +100,7 @@ jobs:
       - run: npm run lint -w @aube/web
       - run: npm test -w @aube/web
       - run: npm run build -w @aube/web
-      - name: Base de données pour les tests de bout en bout
-        run: |
-          bash infra/postgres/init/01-roles-and-extensions.sh
-          DATABASE_MIGRATION_URL=postgres://aube_owner:ci_owner_pw@localhost:5432/aube npm run db:migrate -w @aube/api
       - run: npm run build -w @aube/api
-      # Google Chrome est préinstallé sur les machines GitHub (canal « chrome » de Playwright).
+      # La base de test est créée par e2e/global-setup.ts (initialisation, migrations,
+      # rôles, administrateur). Google Chrome est préinstallé sur les machines GitHub.
       - run: npm run test:e2e -w @aube/web

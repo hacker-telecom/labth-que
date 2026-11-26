@@ -220,7 +220,12 @@ describe('Démarrage dégradé et production', () => {
   });
 
   it('n’expose pas Swagger en production par défaut', async () => {
-    const app = await startApp({ NODE_ENV: 'production', SWAGGER_ENABLED: undefined });
+    const app = await startApp({
+      NODE_ENV: 'production',
+      SWAGGER_ENABLED: undefined,
+      APP_ORIGIN: 'https://archives.exemple.bf',
+      IP_HASH_SALT: 'sel-de-test-'.repeat(4),
+    });
     try {
       await request(app.getHttpServer()).get('/api/openapi.json').expect(404);
     } finally {

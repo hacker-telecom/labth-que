@@ -14,6 +14,10 @@
 | Composants d'interface | shadcn/ui (CLI) | composants **écrits dans le projet** sur Radix (`radix-ui`) et `class-variance-authority` | Même approche que shadcn/ui, sans dépendre de son registre en ligne. Voir `docs/DESIGN.md`. |
 | Types du client web | openapi-typescript dans le portail | outil isolé **`tools/openapi-types`** | openapi-typescript 7 exige TypeScript 5 ; l'isoler évite de forcer l'installation dans le portail, qui utilise TypeScript 6. |
 | Polices | — | **auto-hébergées** (fontsource) | Aucun appel à Google Fonts. Pas de dépendance externe au chargement des pages. |
+| Ordre des phases | authentification en phase 8 | **socle d'authentification avancé en phase 5** | Aucun écran d'administration n'existe sans contrôle d'accès. La phase 8 garde l'inscription, la récupération de mot de passe, le profil, les favoris et les notifications. |
+| Mots de passe | bibliothèque `argon2` | **Argon2id natif de Node.js 24** (`crypto.argon2`) | Pas de module natif à compiler ; format PHC standard, donc interchangeable avec n'importe quelle bibliothèque Argon2. |
+| CSRF | jeton double-soumission | **Fetch Metadata + Origin**, cookies `SameSite=Lax` | Méthode recommandée par l'OWASP ; aucun jeton à gérer côté portail. |
+| Limite de connexion | par adresse IP | **par compte et par IP**, plus une limite large par IP | Tout un campus partage souvent une seule adresse publique : une limite par IP seule bloquerait tous les étudiants. |
 | Tronc commun | question ouverte | **pris en charge** | Catalogue `subjects` et rattachement par `subject_offerings` (matière, filière, semestre). |
 | Embeddings | dimension selon fournisseur | **1024** | Dimension commune à OpenAI text-embedding-3 (paramètre `dimensions`), Mistral `mistral-embed`, bge-m3 et multilingual-e5-large : le fournisseur peut être choisi plus tard. |
 | Fichiers | colonnes dans `document_versions` | table **`files`** | Un seul pipeline (antivirus, extraction, OCR) pour les sujets et les pièces jointes de corrigés. |
@@ -283,10 +287,10 @@ Les versions exactes seront figées dans les fichiers `package-lock.json` et vé
 | 2 | Schéma Drizzle, migrations SQL (extensions, index, contraintes, triggers), données de démo | Migrations appliquées sur une base vide ; tests des contraintes (suppression bloquée, catégorie IA immuable, journal en ajout seul) |
 | 3 | Socle API : configuration, erreurs, journaux, Swagger, santé, sécurité HTTP, limitation des requêtes | API qui démarre, `/api/docs` accessible, tests verts |
 | 4 | Socle web : design system (bleu profond et blanc), layouts public et admin, client API généré | Rendu vérifié en bureau et en mobile (captures Playwright) |
-| 5 | CRUD de la structure universitaire (API + admin), menus publics dynamiques | Créer, modifier, désactiver, réactiver, archiver et supprimer une filière ; analyse d'impact ; le menu public se met à jour |
+| 5 | Socle d'authentification (connexion, sessions, permissions, premier administrateur) ; CRUD de la structure universitaire (API + admin), menus publics dynamiques | Créer, modifier, désactiver, réactiver, archiver et supprimer une filière ; analyse d'impact ; le menu public se met à jour |
 | 6 | Bibliothèque : dépôt, pipeline d'ingestion, versions, visionneuse, téléchargement, doublons, signalements, import en masse, recherche plein texte | Un PDF scanné déposé devient trouvable par son contenu |
 | 7 | Corrigés (4 catégories, historique, formules) et workflow de modération complet | Parcours étudiant → modérateur → publication, de bout en bout |
-| 8 | Authentification complète, rôles et permissions, enseignants vérifiés, profil, favoris, historiques, notifications, tableau de bord, journal | Tests de permissions : chaque route protégée refuse un rôle non autorisé |
+| 8 | Inscription et vérification de l’adresse, récupération de mot de passe, gestion des utilisateurs et des rôles, enseignants vérifiés, profil, favoris, historiques, notifications, statistiques, journal consultable | Tests de permissions : chaque route protégée refuse un rôle non autorisé |
 | 9 | IA : fournisseurs, embeddings, recherche sémantique, RAG avec citations, assistant, génération de corrigés, paramétrage admin | Tests avec le fournisseur factice ; puis test réel sur votre serveur avec votre clé |
 | 10 | Durcissement : revue OWASP, tests e2e mobile, performances | Rapport de tests réellement exécutés |
 | 11 | Docker, Nginx et HTTPS, CI/CD GitHub Actions, sauvegarde et restauration testées, documentation | Restauration réussie d'une sauvegarde sur une base vierge |

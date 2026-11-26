@@ -1,5 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
+import { ACCOUNTS } from './support/accounts';
+import { login } from './support/login';
 
 const SCREENSHOTS = 'e2e/screenshots';
 
@@ -72,7 +74,7 @@ test.describe('Portail public', () => {
 
 test.describe('Administration', () => {
   test('tableau de bord : état réel du service, actualisation', async ({ page }, info) => {
-    await page.goto('/admin');
+    await login(page, ACCOUNTS.admin, '/admin');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tableau de bord');
     const status = page.getByRole('region', { name: 'État du service' });
     // API, base de données, cache : trois services opérationnels (données lues sur /api/health/ready).
@@ -91,7 +93,20 @@ test.describe('Administration', () => {
   });
 
   test('n’est pas indexée par les moteurs de recherche', async ({ page }) => {
-    await page.goto('/admin');
+    await page.goto('/connexion');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  });
+
+  test('connexion et gestion de la structure : utilisables sur mobile', async ({ page }, info) => {
+    await page.goto('/connexion');
+    await expectNoHorizontalOverflow(page);
+    await expectAccessible(page);
+    await page.screenshot({ path: `${SCREENSHOTS}/${info.project.name}-connexion.png`, fullPage: true });
+
+    await login(page, ACCOUNTS.admin, '/admin/structure');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Structure universitaire');
+    await expectNoHorizontalOverflow(page);
+    await expectAccessible(page);
+    await page.screenshot({ path: `${SCREENSHOTS}/${info.project.name}-structure-lecture.png`, fullPage: true });
   });
 });
