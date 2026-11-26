@@ -1,3 +1,4 @@
+import { Search } from 'lucide-react';
 import Link from 'next/link';
 
 export function Logotype({ className }: { className?: string }) {
@@ -34,8 +35,18 @@ export function SiteHeader() {
           aria-label="Aube Nouvelle Archives, accueil"
         >
           <ArchiveMark className="h-7 w-6 shrink-0" />
-          <Logotype />
+          <Logotype className="hidden sm:inline" />
+          <span className="font-serif font-semibold sm:hidden">Archives</span>
         </Link>
+        <nav aria-label="Principale">
+          <Link
+            href="/recherche"
+            className="inline-flex h-10 items-center gap-2 rounded-doux px-3 font-semibold text-encre no-underline hover:bg-brume [&_svg]:size-4"
+          >
+            <Search aria-hidden />
+            Rechercher un sujet
+          </Link>
+        </nav>
       </div>
     </header>
   );

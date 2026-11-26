@@ -13,3 +13,6 @@ next-env.d.ts
 apps/web/test-results/
 apps/web/playwright-report/
 apps/web/e2e/screenshots/
+
+# Ressources de la visionneuse PDF, copiées depuis pdfjs-dist au build
+apps/web/public/pdfjs/

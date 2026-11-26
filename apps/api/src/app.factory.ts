@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import type { IncomingMessage, ServerResponse } from 'node:http';
+import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import type { Express } from 'express';
 import type { INestApplication } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -58,8 +58,17 @@ export async function createApp(
   if (config.get('SWAGGER_ENABLED', { infer: true })) {
     setupSwagger(app);
   }
+  // Derrière un proxy (Nginx, portail Next.js en développement), les connexions sont
+  // réutilisées : l'API doit les garder ouvertes plus longtemps que le proxy, sinon une
+  // requête peut partir sur une connexion que Node vient de fermer (« socket hang up »).
+  const server = app.getHttpServer() as Server;
+  server.keepAliveTimeout = KEEP_ALIVE_TIMEOUT_MS;
+  server.headersTimeout = KEEP_ALIVE_TIMEOUT_MS + 1_000;
   return app;
 }
+
+/** Plus long que la réutilisation des connexions amont de Nginx (keepalive_timeout : 60 s par défaut). */
+export const KEEP_ALIVE_TIMEOUT_MS = 75_000;
 
 /** Document OpenAPI de l'API (aussi exporté vers apps/api/openapi.json pour le client web). */
 export function buildOpenApiDocument(app: INestApplication) {

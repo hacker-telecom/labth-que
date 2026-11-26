@@ -23,6 +23,7 @@
 | Fichiers | colonnes dans `document_versions` | table **`files`** | Un seul pipeline (antivirus, extraction, OCR) pour les sujets et les pièces jointes de corrigés. |
 | OCR | OCRmyPDF | **poppler (`pdftoppm`) + Tesseract** (sortie PDF et texte par page), `pdfunite` | Le paquet `ocrmypdf` d'Ubuntu casse avec une version récente de `pikepdf`. La chaîne retenue n'utilise que des paquets système stables et donne le même résultat : un PDF avec couche texte, page par page. |
 | Quarantaine | préfixe `quarantine/` | fichier stocké sous `files/<id>/`, **jamais servi** tant que l'analyse n'est pas `CLEAN` | Un seul emplacement, pas de copie entre préfixes ; la règle « jamais servi avant analyse » est appliquée par l'API et testée. Un fichier infecté est **effacé** du stockage. |
+| Visionneuse | react-pdf | **`pdfjs-dist` directement** ; worker, polices et décodeurs copiés dans `public/pdfjs/` au build | Une dépendance de moins ; pages dessinées à l'approche de l'écran et fichier lu par plages HTTP (lent réseau) ; couche de texte pour la sélection et les lecteurs d'écran ; aucune ressource chargée depuis un autre site. |
 | Antivirus en développement | — | statut **`SKIPPED`** si `CLAMAV_HOST` est absent ; obligatoire en production | Permet de développer sans ClamAV sans jamais afficher un fichier comme « analysé ». |
 | Stockage objet | MinIO | **tout service S3** ; choix du serveur reporté à la phase 11 | MinIO a cessé de distribuer son édition communautaire (images Docker retirées fin 2025, projet archivé en 2026). Le code n'utilise que l'API S3 standard : Garage, SeaweedFS, RustFS ou un S3 hébergé conviennent sans modification. Tests sur l'émulateur moto. |
 
@@ -94,7 +95,7 @@ Chaque fonctionnalité non vérifiable ici sera signalée comme telle dans les c
 | Recherche sémantique | **pgvector** (index HNSW, distance cosinus) | Les vecteurs restent dans la même base et la même transaction que les métadonnées, donc le filtre « publié uniquement » s'applique dans la même requête SQL. Les deux recherches sont combinées par fusion de rangs (RRF). |
 | Stockage des fichiers | **Service S3** via `@aws-sdk/client-s3` | Compatible avec n'importe quel S3 (voir « Écarts » : MinIO). Un fichier n'est jamais servi tant que l'antivirus ne l'a pas déclaré sain. |
 | Tâches asynchrones | **Redis + BullMQ** | Nécessaires : OCR, conversion DOCX, embeddings et imports en masse prennent de plusieurs secondes à plusieurs minutes. |
-| Prévisualisation | **pdf.js** (react-pdf) pour tous les formats | Les DOCX sont convertis en PDF par LibreOffice (sans interface) dans le worker. On a ainsi **une seule visionneuse**, fidèle, et le PDF obtenu sert aussi à l'extraction de texte. Les images sont affichées directement. |
+| Prévisualisation | **pdf.js** (`pdfjs-dist`, sans surcouche) pour tous les formats | Les DOCX sont convertis en PDF par LibreOffice (sans interface) dans le worker. On a ainsi **une seule visionneuse**, fidèle, et le PDF obtenu sert aussi à l'extraction de texte. Les images sont affichées directement. |
 | OCR | **Tesseract** (français et anglais) via poppler | Ajoute une couche texte aux PDF scannés en gardant les numéros de page, indispensables pour citer les sources. |
 | Formules | Markdown + **KaTeX** (remark-math / rehype-katex), assaini par rehype-sanitize | Corrigés et réponses de l'IA avec formules, sans risque XSS. |
 | Authentification | **Sessions côté serveur** (cookie `httpOnly`, `Secure`, `SameSite=Lax`, stockées dans PostgreSQL) + **Argon2id** | Révocables immédiatement (déconnexion, compte suspendu), contrairement à des JWT longs. Protection CSRF : jeton double-soumission et vérification de `Origin`. Le web et l'API partagent la même origine derrière Nginx : pas de CORS. |
@@ -274,7 +275,7 @@ PostgreSQL 17 (+ pgvector, unaccent, pg_trgm, citext), Redis 7, MinIO, ClamAV, N
 `tesseract-ocr-fra`, `tesseract-ocr-eng`, `poppler-utils`, `libreoffice-writer-nogui`.
 
 ### apps/web (principales)
-`next` 16, `react` 19, `tailwindcss` 4, shadcn/ui (Radix), `@tanstack/react-query`, `react-hook-form` + `zod`, `react-pdf` (pdf.js), `react-markdown`, `remark-math`, `rehype-katex`, `rehype-sanitize`, `katex`, `lucide-react`.
+`next` 16, `react` 19, `tailwindcss` 4, shadcn/ui (Radix), `@tanstack/react-query`, `react-hook-form` + `zod`, `pdfjs-dist` (pdf.js), `react-markdown`, `remark-math`, `rehype-katex`, `rehype-sanitize`, `katex`, `lucide-react`.
 
 ### Tests
 Vitest (API, outil par défaut de NestJS 12), Supertest, Vitest et Testing Library (web), Playwright (end-to-end bureau et mobile), k6 ou autocannon (performances).

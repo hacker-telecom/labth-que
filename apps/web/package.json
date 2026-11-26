@@ -4,7 +4,9 @@
   "private": true,
   "description": "Portail web d'AUBE NOUVELLE ARCHIVES",
   "scripts": {
+    "predev": "node scripts/pdfjs-assets.mjs",
     "dev": "next dev --port 3001",
+    "prebuild": "node scripts/pdfjs-assets.mjs",
     "build": "next build",
     "start": "next start --port 3001",
     "typecheck": "tsc --noEmit",
@@ -20,11 +22,12 @@
     "lucide-react": "1.76.0",
     "next": "16.4.6",
     "openapi-fetch": "0.17.0",
+    "pdfjs-dist": "6.5.438",
     "radix-ui": "1.8.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "tailwind-merge": "3.7.0",
-    "server-only": "0.0.1"
+    "server-only": "0.0.1",
+    "tailwind-merge": "3.7.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

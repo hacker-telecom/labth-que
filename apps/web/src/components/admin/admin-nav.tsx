@@ -1,6 +1,6 @@
 'use client';
 
-import { Building2, LayoutDashboard } from 'lucide-react';
+import { Building2, FileText, Flag, LayoutDashboard } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
@@ -12,6 +12,8 @@ import { cn } from '@/lib/cn';
  */
 const items: { href: string; label: string; icon: ReactNode; permission?: string }[] = [
   { href: '/admin', label: 'Tableau de bord', icon: <LayoutDashboard aria-hidden /> },
+  { href: '/admin/documents', label: 'Sujets', icon: <FileText aria-hidden />, permission: 'documents.manage' },
+  { href: '/admin/signalements', label: 'Signalements', icon: <Flag aria-hidden />, permission: 'reports.handle' },
   { href: '/admin/structure', label: 'Structure universitaire', icon: <Building2 aria-hidden />, permission: 'academic.manage' },
 ];
 

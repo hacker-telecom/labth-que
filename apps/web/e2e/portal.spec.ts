@@ -55,7 +55,7 @@ test.describe('Portail public', () => {
   });
 
   test('page introuvable : 404 en français, retour à l’accueil', async ({ page }, info) => {
-    const response = await page.goto('/sujets/inexistant');
+    const response = await page.goto('/page-inexistante');
     expect(response?.status()).toBe(404);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cette page n’existe pas.');
     await expectAccessible(page);

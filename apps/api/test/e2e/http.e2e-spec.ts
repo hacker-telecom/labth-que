@@ -1,6 +1,8 @@
+import type { Server } from 'node:http';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { Redis } from 'ioredis';
 import request from 'supertest';
+import { KEEP_ALIVE_TIMEOUT_MS } from '../../src/app.factory.js';
 import { startApp, TEST_REDIS_URL } from './support/app.js';
 
 const UUID = /^[0-9a-f-]{36}$/;
@@ -31,6 +33,14 @@ describe('Socle HTTP', () => {
       expect(res.body.details.database.status).toBe('up');
       expect(res.body.details.redis.status).toBe('up');
     });
+  });
+
+  it('garde les connexions ouvertes plus longtemps que le proxy placé devant', () => {
+    // Sinon le proxy réutilise une connexion que Node vient de fermer : « socket hang up ».
+    const server = http as Server;
+    expect(server.keepAliveTimeout).toBe(KEEP_ALIVE_TIMEOUT_MS);
+    expect(KEEP_ALIVE_TIMEOUT_MS).toBeGreaterThan(60_000);
+    expect(server.headersTimeout).toBeGreaterThan(server.keepAliveTimeout);
   });
 
   describe('En-têtes et identifiant de requête', () => {

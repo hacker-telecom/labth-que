@@ -1,5 +1,6 @@
 import 'server-only';
 import { cookies } from 'next/headers';
+import { connection } from 'next/server';
 import createClient from 'openapi-fetch';
 import type { components, paths } from './schema';
 
@@ -18,6 +19,8 @@ export const serverApi = createClient<paths>({ baseUrl: apiInternalUrl });
  * Ne jamais utiliser dans une fonction mise en cache (`'use cache'`).
  */
 export async function userApi() {
+  // Toujours à la requête : jamais pendant un pré-rendu (ni sa validation en développement).
+  await connection();
   const cookieHeader = (await cookies()).toString();
   return createClient<paths>({
     baseUrl: apiInternalUrl,

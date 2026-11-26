@@ -2,7 +2,16 @@
 
 Bibliothèque numérique universitaire de l'Université Aube Nouvelle (U-AUBEN) : anciens sujets de devoirs, examens, TP, TD et leurs corrigés, avec recherche plein texte, recherche sémantique et assistant pédagogique.
 
-> **État : en développement.** Phases 1 à 5 sur 11 terminées : architecture, base de données, socle de l'API, socle du portail, connexion et gestion de la structure universitaire. Rien n'est encore déployable. Suivi détaillé : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+> **État : en développement.** Utilisable en local ; pas encore installable sur un serveur (phase 11). Suivi détaillé : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## Ce qui fonctionne
+
+| Pour qui | Fonction |
+|---|---|
+| Visiteurs, sans compte | Recherche dans le texte des sujets (y compris scannés ou photographiés), filtres par filière, type d'épreuve et année ; parcours par filière et matière ; page de chaque sujet avec visionneuse (texte sélectionnable), téléchargement ; signalement d'une erreur. |
+| Administration | Connexion, structure universitaire (établissements, filières, niveaux, semestres, matières, tronc commun) ; dépôt de sujets (PDF, Word, photo) avec analyse antivirus, extraction du texte et OCR, suivi du traitement en direct ; doublons détectés ; modification, remplacement du fichier, archivage et restauration ; traitement des signalements ; journal d'audit. |
+
+Pas encore réalisé : corrigés, comptes étudiants et contributions, assistant IA, installation sur serveur.
 
 ## Structure
 
@@ -16,7 +25,7 @@ docs/         Architecture (ARCHITECTURE.md) et design system (DESIGN.md)
 
 ## Démarrage (développement)
 
-Prérequis : Node.js 24 (npm 11), PostgreSQL 16 ou 17 avec les extensions pgvector, unaccent, pg_trgm et citext, Redis 7.
+Prérequis : Node.js 24 (npm 11), PostgreSQL 16 ou 17 avec les extensions pgvector, unaccent, pg_trgm et citext, Redis 7, un stockage compatible S3, et pour le worker : `poppler-utils`, `tesseract-ocr-fra`, `tesseract-ocr-eng`, `libreoffice-writer-nogui` (ClamAV en production).
 
 ```bash
 npm ci
@@ -39,6 +48,7 @@ npm run test:e2e -w @aube/api         # tests de bout en bout de l'API (PostgreS
 
 npm run start:dev -w @aube/api        # API sur http://localhost:3000/api
                                       # documentation : http://localhost:3000/api/docs
+npm run worker:dev -w @aube/api       # worker : antivirus, texte, OCR, publication
 npm run dev -w @aube/web              # portail sur http://localhost:3001
                                       # connexion : /connexion ; administration : /admin
 ```
@@ -49,4 +59,4 @@ Après une modification des routes de l'API, régénérer le contrat du client w
 npm run openapi:export -w @aube/api && npm run generate -w @aube/openapi-types
 ```
 
-Tests du portail : `npm test -w @aube/web` (composants) et `npm run test:e2e -w @aube/web` (Playwright avec le Google Chrome installé ; démarre l'API compilée et le build du portail, PostgreSQL et Redis requis).
+Tests du portail : `npm test -w @aube/web` (composants) et `npm run test:e2e -w @aube/web` (Playwright avec le Google Chrome installé ; démarre l'API et le worker compilés, le build du portail et un émulateur S3 `moto_server` ; PostgreSQL, Redis et les outils du worker requis).

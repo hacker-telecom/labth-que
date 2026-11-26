@@ -67,7 +67,7 @@ jobs:
           git diff --exit-code -- apps/api/openapi.json apps/web/src/lib/api/schema.d.ts
 
   web:
-    name: Portail — typage, lint, composants, build et bout en bout
+    name: Portail — typage, lint, composants, build et bout en bout (avec API et worker)
     runs-on: ubuntu-24.04
     services:
       postgres:
@@ -96,7 +96,12 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+      - name: Outils système du worker (OCR, conversion DOCX) et émulateur S3
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends postgresql-client poppler-utils \
+            tesseract-ocr tesseract-ocr-fra tesseract-ocr-eng libreoffice-writer-nogui
+          pipx install "moto[server]==5.*"
       - run: npm ci
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
@@ -106,5 +111,6 @@ jobs:
       - run: npm run build -w @aube/web
       - run: npm run build -w @aube/api
       # La base de test est créée par e2e/global-setup.ts (initialisation, migrations,
-      # rôles, administrateur). Google Chrome est préinstallé sur les machines GitHub.
+      # rôles, administrateur). L'API, le worker et l'émulateur S3 sont lancés par
+      # Playwright. Google Chrome est préinstallé sur les machines GitHub.
       - run: npm run test:e2e -w @aube/web

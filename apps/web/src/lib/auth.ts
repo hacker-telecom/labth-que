@@ -20,7 +20,14 @@ export const getCurrentUser = cache(async (): Promise<Me | null> => {
 });
 
 /** Permissions qui donnent accès à l'espace d'administration. */
-export const ADMIN_PERMISSIONS = ['academic.manage', 'documents.manage', 'submissions.review', 'users.manage', 'stats.read'];
+export const ADMIN_PERMISSIONS = [
+  'academic.manage',
+  'documents.manage',
+  'reports.handle',
+  'submissions.review',
+  'users.manage',
+  'stats.read',
+];
 
 export interface AdminAccess {
   user: Me | null;

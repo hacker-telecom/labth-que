@@ -6,7 +6,12 @@ import {
   type CorrectionCategory,
   correctionCategories,
 } from '@/components/archive/correction-badge';
+import { DocumentResult } from '@/components/documents/document-result';
+import { SearchForm } from '@/components/documents/search-form';
 import { AcademicDirectory } from '@/components/public/academic-directory';
+import { connection } from 'next/server';
+import Link from 'next/link';
+import { searchDocuments } from '@/lib/documents.server';
 
 const classificationPath = [
   { name: 'Faculté ou école', hint: 'l’établissement qui organise l’enseignement' },
@@ -17,6 +22,30 @@ const classificationPath = [
 ];
 
 const categoryOrder: CorrectionCategory[] = ['OFFICIELLE', 'VALIDEE_ENSEIGNANT', 'COMMUNAUTAIRE', 'IA'];
+
+/** Derniers sujets mis en ligne. Section absente tant qu'aucun sujet n'est publié. */
+async function LatestDocuments() {
+  await connection();
+  const result = await searchDocuments({ pageSize: 5 }).catch(() => null);
+  if (!result?.ok || result.data.items.length === 0) return null;
+  return (
+    <section aria-labelledby="derniers" className="mx-auto max-w-6xl px-5 pt-14 sm:px-8 md:pt-16">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 id="derniers" className="text-titre-2 font-semibold">
+          Derniers sujets mis en ligne
+        </h2>
+        <Link href="/recherche" className="font-semibold text-encre underline">
+          Voir tous les sujets ({result.data.total.toLocaleString('fr-FR')})
+        </Link>
+      </div>
+      <div className="mt-4 border-t border-trait">
+        {result.data.items.map((doc) => (
+          <DocumentResult key={doc.id} doc={doc} />
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export default function HomePage() {
   return (
@@ -31,9 +60,9 @@ export default function HomePage() {
               Devoirs surveillés, examens, rattrapages, travaux pratiques et travaux dirigés des années précédentes, classés
               par filière, niveau, semestre et matière, avec leurs corrigés.
             </p>
-            <p className="mt-8 max-w-[58ch] border-l-2 border-aube pl-4 text-texte-doux">
-              La bibliothèque est en cours de constitution. La recherche ouvrira avec la publication des premiers sujets.
-            </p>
+            <div className="mt-8 max-w-xl">
+              <SearchForm values={{}} compact />
+            </div>
           </div>
           <ArchiveSheet
             className="mx-auto w-full max-w-md lg:mx-0 lg:justify-self-end"
@@ -52,6 +81,10 @@ export default function HomePage() {
           />
         </div>
       </section>
+
+      <Suspense>
+        <LatestDocuments />
+      </Suspense>
 
       <section aria-labelledby="filieres" className="mx-auto max-w-6xl px-5 py-14 sm:px-8 md:py-16">
         <h2 id="filieres" className="text-titre-2 font-semibold">
