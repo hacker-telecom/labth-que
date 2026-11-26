@@ -9,6 +9,9 @@ const production = {
   NODE_ENV: 'production',
   APP_ORIGIN: 'https://archives.exemple.bf',
   IP_HASH_SALT: 'x'.repeat(40),
+  CLAMAV_HOST: 'clamav',
+  S3_ACCESS_KEY_ID: 'aube-prod',
+  S3_SECRET_ACCESS_KEY: 's'.repeat(40),
 };
 
 describe('Configuration', () => {
@@ -59,5 +62,12 @@ describe('Configuration', () => {
   it('active les cookies sécurisés en production seulement', () => {
     expect(validateEnv(production).SECURE_COOKIES).toBe(true);
     expect(validateEnv(base).SECURE_COOKIES).toBe(false);
+  });
+
+  it('exige l’antivirus et de vrais identifiants de stockage en production', () => {
+    const { CLAMAV_HOST: _c, ...withoutAntivirus } = production;
+    expect(() => validateEnv(withoutAntivirus)).toThrow(/CLAMAV_HOST/);
+    expect(() => validateEnv({ ...production, S3_SECRET_ACCESS_KEY: 'aube-dev-secret' })).toThrow(/développement interdits/);
+    expect(validateEnv(base).CLAMAV_HOST).toBeUndefined();
   });
 });

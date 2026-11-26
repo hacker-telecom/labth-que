@@ -225,6 +225,9 @@ describe('Démarrage dégradé et production', () => {
       SWAGGER_ENABLED: undefined,
       APP_ORIGIN: 'https://archives.exemple.bf',
       IP_HASH_SALT: 'sel-de-test-'.repeat(4),
+      CLAMAV_HOST: '127.0.0.1',
+      S3_ACCESS_KEY_ID: 'aube-test',
+      S3_SECRET_ACCESS_KEY: 'secret-de-test-'.repeat(3),
     });
     try {
       await request(app.getHttpServer()).get('/api/openapi.json').expect(404);

@@ -12,7 +12,10 @@ import { DatabaseModule } from './infra/database/database.module.js';
 import { LoggingModule } from './infra/logging/logging.module.js';
 import { REDIS, RedisModule } from './infra/redis/redis.module.js';
 import { RedisThrottlerStorage } from './infra/throttling/redis-throttler.storage.js';
+import { QueueModule } from './infra/queue/queue.js';
+import { StorageModule } from './infra/storage/storage.service.js';
 import { AcademicModule } from './modules/academic/academic.module.js';
+import { DocumentsModule } from './modules/documents/documents.module.js';
 import { AuditModule } from './modules/audit/audit.service.js';
 import { AuthGuard } from './modules/auth/auth.guard.js';
 import { AuthModule } from './modules/auth/auth.module.js';
@@ -63,6 +66,9 @@ export class AppModule {
         AuditModule,
         AuthModule,
         AcademicModule,
+        StorageModule,
+        QueueModule,
+        DocumentsModule,
         ...(options.imports ?? []),
       ],
       controllers: [HealthController],

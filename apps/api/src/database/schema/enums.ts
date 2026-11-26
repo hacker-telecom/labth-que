@@ -41,6 +41,8 @@ export const scanStatus = pgEnum('scan_status', [
   'CLEAN',
   'INFECTED',
   'ERROR',
+  /** Antivirus désactivé : possible uniquement hors production (configuration). */
+  'SKIPPED',
 ]);
 
 export const processingStatus = pgEnum('processing_status', [

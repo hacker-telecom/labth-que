@@ -53,6 +53,24 @@ export const envSchema = z
     LOGIN_MAX_FAILURES: z.coerce.number().int().min(1).max(100).default(10),
     /** Tentatives de connexion par adresse IP sur 15 minutes (large : NAT du campus). */
     LOGIN_RATE_LIMIT_PER_IP: z.coerce.number().int().min(1).default(100),
+    /** Stockage des fichiers : MinIO ou tout service compatible S3. */
+    S3_ENDPOINT: z.url().optional(),
+    S3_REGION: z.string().min(1).default('us-east-1'),
+    S3_BUCKET: z.string().regex(/^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/, 'nom de compartiment S3 invalide').default('aube-archives'),
+    S3_ACCESS_KEY_ID: z.string().min(1).default('aube-dev'),
+    S3_SECRET_ACCESS_KEY: z.string().min(1).default('aube-dev-secret'),
+    S3_FORCE_PATH_STYLE: booleanString.default(true),
+    /** Taille maximale d'un fichier déposé, en mégaoctets. */
+    UPLOAD_MAX_MB: z.coerce.number().int().min(1).max(200).default(25),
+    /** Antivirus ClamAV (clamd). Obligatoire en production. */
+    CLAMAV_HOST: z.string().min(1).optional(),
+    CLAMAV_PORT: z.coerce.number().int().min(1).max(65535).default(3310),
+    /** Langues de l'OCR (Tesseract). */
+    OCR_LANGUAGES: z.string().regex(/^[a-z_]+(\+[a-z_]+)*$/).default('fra+eng'),
+    /** Au-delà, un PDF scanné n'est pas passé à l'OCR (protection du processeur). */
+    OCR_MAX_PAGES: z.coerce.number().int().min(1).max(500).default(60),
+    /** Traitements de fichiers menés en parallèle par chaque worker. */
+    WORKER_CONCURRENCY: z.coerce.number().int().min(1).max(16).default(2),
     /** Durée d'inactivité au-delà de laquelle une session expire (jours). */
     SESSION_IDLE_DAYS: z.coerce.number().int().min(1).max(90).default(7),
     /** Durée de vie maximale d'une session, même active (jours). */
@@ -60,10 +78,13 @@ export const envSchema = z
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV !== 'production') return;
-    for (const key of ['APP_ORIGIN', 'IP_HASH_SALT'] as const) {
+    for (const key of ['APP_ORIGIN', 'IP_HASH_SALT', 'CLAMAV_HOST'] as const) {
       if (!env[key]) {
         ctx.addIssue({ code: 'custom', path: [key], message: 'obligatoire en production' });
       }
+    }
+    if (env.S3_ACCESS_KEY_ID === 'aube-dev' || env.S3_SECRET_ACCESS_KEY === 'aube-dev-secret') {
+      ctx.addIssue({ code: 'custom', path: ['S3_SECRET_ACCESS_KEY'], message: 'identifiants de développement interdits en production' });
     }
     if (env.APP_ORIGIN && !env.APP_ORIGIN.startsWith('https://')) {
       ctx.addIssue({ code: 'custom', path: ['APP_ORIGIN'], message: 'doit être en HTTPS en production' });

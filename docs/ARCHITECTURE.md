@@ -1,6 +1,6 @@
 # AUBE NOUVELLE ARCHIVES — Dossier d'architecture (Phase 1)
 
-> Statut : **validé le 19 novembre 2026**, mis à jour à l'issue de la phase 2 (voir « Écarts par rapport à la proposition initiale »).
+> Statut : **validé le 19 novembre 2026**, mis à jour à l'issue de la phase 6 (voir « Écarts par rapport à la proposition initiale »).
 > Versions vérifiées le même jour sur le registre npm et les dépôts Ubuntu.
 
 ### Écarts par rapport à la proposition initiale
@@ -21,6 +21,10 @@
 | Tronc commun | question ouverte | **pris en charge** | Catalogue `subjects` et rattachement par `subject_offerings` (matière, filière, semestre). |
 | Embeddings | dimension selon fournisseur | **1024** | Dimension commune à OpenAI text-embedding-3 (paramètre `dimensions`), Mistral `mistral-embed`, bge-m3 et multilingual-e5-large : le fournisseur peut être choisi plus tard. |
 | Fichiers | colonnes dans `document_versions` | table **`files`** | Un seul pipeline (antivirus, extraction, OCR) pour les sujets et les pièces jointes de corrigés. |
+| OCR | OCRmyPDF | **poppler (`pdftoppm`) + Tesseract** (sortie PDF et texte par page), `pdfunite` | Le paquet `ocrmypdf` d'Ubuntu casse avec une version récente de `pikepdf`. La chaîne retenue n'utilise que des paquets système stables et donne le même résultat : un PDF avec couche texte, page par page. |
+| Quarantaine | préfixe `quarantine/` | fichier stocké sous `files/<id>/`, **jamais servi** tant que l'analyse n'est pas `CLEAN` | Un seul emplacement, pas de copie entre préfixes ; la règle « jamais servi avant analyse » est appliquée par l'API et testée. Un fichier infecté est **effacé** du stockage. |
+| Antivirus en développement | — | statut **`SKIPPED`** si `CLAMAV_HOST` est absent ; obligatoire en production | Permet de développer sans ClamAV sans jamais afficher un fichier comme « analysé ». |
+| Stockage objet | MinIO | **tout service S3** ; choix du serveur reporté à la phase 11 | MinIO a cessé de distribuer son édition communautaire (images Docker retirées fin 2025, projet archivé en 2026). Le code n'utilise que l'API S3 standard : Garage, SeaweedFS, RustFS ou un S3 hébergé conviennent sans modification. Tests sur l'émulateur moto. |
 
 ---
 
@@ -40,7 +44,7 @@ L'environnement de travail de Claude n'accède qu'aux registres npm, PyPI, apt e
 |---|---|---|
 | Docker Hub inaccessible | Les images Docker (Postgres, MinIO, Redis, ClamAV, Node) ne peuvent pas être construites ici. | L'application est testée **en natif** (PostgreSQL, Redis, Tesseract installés localement). Les Dockerfile et le `docker-compose.yml` sont écrits mais **leur premier lancement réel se fera sur votre serveur** ; je vous fournirai la procédure de vérification. |
 | MinIO non téléchargeable | Pas de MinIO local. | Le stockage passe par l'API S3 standard ; il est testé contre un émulateur S3 (moto, depuis PyPI). |
-| Signatures ClamAV non téléchargeables | Pas d'analyse antivirus réelle ici. | Interface `AntivirusScanner` ; testée avec un faux scanner ; vérification réelle sur serveur avec le fichier de test EICAR. |
+| Signatures ClamAV non téléchargeables | Pas d'analyse antivirus réelle ici. | Client du protocole clamd (`INSTREAM`) testé contre un faux serveur clamd qui reconnaît la chaîne de test EICAR ; vérification réelle sur serveur avec le fichier EICAR. |
 | APIs d'IA (OpenAI, Mistral…) et Hugging Face inaccessibles | Pas d'appel réel à un modèle, pas de téléchargement de modèle d'embeddings. | Fournisseur factice déterministe pour les tests automatisés, **clairement nommé comme tel**. Le premier appel réel se fera avec votre clé, sur votre serveur. |
 
 Chaque fonctionnalité non vérifiable ici sera signalée comme telle dans les comptes rendus de phase.
@@ -88,10 +92,10 @@ Chaque fonctionnalité non vérifiable ici sera signalée comme telle dans les c
 | ORM | **Drizzle ORM 0.45.4**, versions figées | Voir « Écarts » ci-dessus. Schéma TypeScript dans `apps/api/src/database/schema/`, migrations SQL versionnées et relues. Les triggers, fonctions et vues sont dans des migrations SQL manuelles. |
 | Recherche plein texte | **PostgreSQL FTS** (configuration française + `unaccent`) + `pg_trgm` (tolérance aux fautes) | Évite un service supplémentaire (Elasticsearch, Meilisearch). Suffisant jusqu'à plusieurs centaines de milliers de documents. |
 | Recherche sémantique | **pgvector** (index HNSW, distance cosinus) | Les vecteurs restent dans la même base et la même transaction que les métadonnées, donc le filtre « publié uniquement » s'applique dans la même requête SQL. Les deux recherches sont combinées par fusion de rangs (RRF). |
-| Stockage des fichiers | **MinIO** via l'API S3 (`@aws-sdk/client-s3`) | Compatible avec n'importe quel S3. Un fichier déposé reste dans le préfixe `quarantine/` tant qu'il n'a pas été analysé. |
+| Stockage des fichiers | **Service S3** via `@aws-sdk/client-s3` | Compatible avec n'importe quel S3 (voir « Écarts » : MinIO). Un fichier n'est jamais servi tant que l'antivirus ne l'a pas déclaré sain. |
 | Tâches asynchrones | **Redis + BullMQ** | Nécessaires : OCR, conversion DOCX, embeddings et imports en masse prennent de plusieurs secondes à plusieurs minutes. |
 | Prévisualisation | **pdf.js** (react-pdf) pour tous les formats | Les DOCX sont convertis en PDF par LibreOffice (sans interface) dans le worker. On a ainsi **une seule visionneuse**, fidèle, et le PDF obtenu sert aussi à l'extraction de texte. Les images sont affichées directement. |
-| OCR | **OCRmyPDF + Tesseract** (français et anglais) | Ajoute une couche texte aux PDF scannés en gardant les numéros de page, indispensables pour citer les sources. |
+| OCR | **Tesseract** (français et anglais) via poppler | Ajoute une couche texte aux PDF scannés en gardant les numéros de page, indispensables pour citer les sources. |
 | Formules | Markdown + **KaTeX** (remark-math / rehype-katex), assaini par rehype-sanitize | Corrigés et réponses de l'IA avec formules, sans risque XSS. |
 | Authentification | **Sessions côté serveur** (cookie `httpOnly`, `Secure`, `SameSite=Lax`, stockées dans PostgreSQL) + **Argon2id** | Révocables immédiatement (déconnexion, compte suspendu), contrairement à des JWT longs. Protection CSRF : jeton double-soumission et vérification de `Origin`. Le web et l'API partagent la même origine derrière Nginx : pas de CORS. |
 | Limitation des requêtes | `@nestjs/throttler` avec stockage Redis | Limites renforcées sur la connexion, l'inscription, la récupération de mot de passe, l'IA et les téléversements. |
@@ -267,7 +271,7 @@ PostgreSQL 17 (+ pgvector, unaccent, pg_trgm, citext), Redis 7, MinIO, ClamAV, N
 `@nestjs/{core,common,platform-express,config,swagger,throttler,schedule}` 12.x, `drizzle-orm` 0.45.4 + `pg` 8.23 (et `drizzle-kit` 0.31.11 en développement), `zod`, `argon2`, `bullmq`, `@aws-sdk/client-s3`, `file-type` (détection par octets magiques), `pdfjs-dist` (extraction côté worker), `nodemailer`, `pino` / `nestjs-pino` (journaux structurés), `helmet`, `ioredis`, `@nestjs/terminus` (sondes de santé), `@anthropic-ai/sdk` et/ou `openai` (selon le fournisseur retenu).
 
 ### Outils système (image worker)
-`ocrmypdf`, `tesseract-ocr-fra`, `tesseract-ocr-eng`, `poppler-utils`, `libreoffice-core-nogui` (avec `libreoffice-writer-nogui`).
+`tesseract-ocr-fra`, `tesseract-ocr-eng`, `poppler-utils`, `libreoffice-writer-nogui`.
 
 ### apps/web (principales)
 `next` 16, `react` 19, `tailwindcss` 4, shadcn/ui (Radix), `@tanstack/react-query`, `react-hook-form` + `zod`, `react-pdf` (pdf.js), `react-markdown`, `remark-math`, `rehype-katex`, `rehype-sanitize`, `katex`, `lucide-react`.

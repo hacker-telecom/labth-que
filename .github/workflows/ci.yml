@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   api:
-    name: API — typage, lint, tests unitaires, base de données et bout en bout
+    name: API et worker — typage, lint, tests unitaires, base de données et bout en bout
     runs-on: ubuntu-24.04
     services:
       # Même famille d'image qu'en production (PostgreSQL 17 + pgvector).
@@ -42,8 +42,12 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - name: Client PostgreSQL (utilisé par le script d'initialisation)
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+      - name: Outils système (client PostgreSQL, OCR, conversion DOCX) et émulateur S3
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends postgresql-client poppler-utils \
+            tesseract-ocr tesseract-ocr-fra tesseract-ocr-eng libreoffice-writer-nogui
+          pipx install "moto[server]==5.*"
       - run: npm ci
       - run: npm run typecheck -w @aube/api
       - run: npm run lint -w @aube/api

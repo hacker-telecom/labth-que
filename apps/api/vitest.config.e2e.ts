@@ -7,9 +7,10 @@ export default defineConfig({
     globals: true,
     root: './',
     include: ['test/e2e/**/*.e2e-spec.ts'],
-    globalSetup: ['test/db/global-setup.ts'],
+    globalSetup: ['test/e2e/global-setup.ts'],
+    // OCR et conversions réels : certains tests attendent le worker.
     fileParallelism: false,
-    testTimeout: 30_000,
+    testTimeout: 120_000,
     hookTimeout: 120_000,
   },
 });

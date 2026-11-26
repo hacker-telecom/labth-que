@@ -385,6 +385,236 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Recherche : mots-clés et contenu (OCR compris), filtres combinables. */
+        get: operations["DocumentsController_search"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/documents/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["DocumentsController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/documents/{id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fichier du document (plages HTTP acceptées). download=1 : téléchargement compté. */
+        get: operations["DocumentsController_file"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/documents/{id}/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Signale une erreur sur un document (compte facultatif). */
+        post: operations["DocumentsController_report"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["DocumentsAdminController_list"];
+        put?: never;
+        /** Dépose un sujet : type réel vérifié, doublons détectés, analyse et extraction en arrière-plan. */
+        post: operations["DocumentsAdminController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/documents/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["DocumentsAdminController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["DocumentsAdminController_update"];
+        trace?: never;
+    };
+    "/api/admin/documents/{id}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Nouvelle version du fichier ; elle devient courante une fois traitée. */
+        post: operations["DocumentsAdminController_addVersion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/documents/{id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["DocumentsAdminController_publish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/documents/{id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["DocumentsAdminController_archive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/documents/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["DocumentsAdminController_restore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/documents/{id}/reprocess": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["DocumentsAdminController_reprocess"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/documents/{id}/versions/{versionId}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fichier d’une version (contrôle avant publication). Jamais un fichier non analysé ou infecté. */
+        get: operations["DocumentsAdminController_versionFile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ReportsAdminController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/reports/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["ReportsAdminController_update"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -2726,6 +2956,2100 @@ export interface operations {
                         details?: unknown;
                         /** @description Référence de la requête dans les journaux. */
                         requestId?: string;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    DocumentsController_search: {
+        parameters: {
+            query?: {
+                q?: string;
+                facultyId?: string;
+                programId?: string;
+                levelId?: string;
+                semesterId?: string;
+                subjectId?: string;
+                evalType?: "DEVOIR_SURVEILLE" | "EXAMEN_FINAL" | "RATTRAPAGE" | "TRAVAUX_PRATIQUES" | "TRAVAUX_DIRIGES" | "CONCOURS" | "AUTRE";
+                examYear?: number;
+                academicYear?: string;
+                teacher?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            title: string;
+                            academicYear: string;
+                            examYear: number | null;
+                            /** @enum {string} */
+                            evalType: "DEVOIR_SURVEILLE" | "EXAMEN_FINAL" | "RATTRAPAGE" | "TRAVAUX_PRATIQUES" | "TRAVAUX_DIRIGES" | "CONCOURS" | "AUTRE";
+                            teacherName: string | null;
+                            durationMinutes: number | null;
+                            publishedAt: string | null;
+                            subject: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                code: string | null;
+                            };
+                            semester: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                label: string;
+                            };
+                            level: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                label: string;
+                            };
+                            programs: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                slug: string;
+                                faculty: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    name: string;
+                                    slug: string;
+                                };
+                            }[];
+                            file: {
+                                mimeType: string;
+                                pageCount: number | null;
+                                hasPreview: boolean;
+                            } | null;
+                            excerpt: string | null;
+                        }[];
+                        total: number;
+                        page: number;
+                        pageSize: number;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    DocumentsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        title: string;
+                        academicYear: string;
+                        examYear: number | null;
+                        /** @enum {string} */
+                        evalType: "DEVOIR_SURVEILLE" | "EXAMEN_FINAL" | "RATTRAPAGE" | "TRAVAUX_PRATIQUES" | "TRAVAUX_DIRIGES" | "CONCOURS" | "AUTRE";
+                        teacherName: string | null;
+                        durationMinutes: number | null;
+                        publishedAt: string | null;
+                        subject: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            code: string | null;
+                        };
+                        semester: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            label: string;
+                        };
+                        level: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            label: string;
+                        };
+                        programs: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            slug: string;
+                            faculty: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                slug: string;
+                            };
+                        }[];
+                        file: {
+                            mimeType: string;
+                            pageCount: number | null;
+                            hasPreview: boolean;
+                        } | null;
+                        excerpt: string | null;
+                        description: string | null;
+                        keywords: string[];
+                        downloadCount: number;
+                        versionCount: number;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    DocumentsController_file: {
+        parameters: {
+            query?: {
+                variant?: "preview" | "original";
+                download?: "0" | "1";
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    DocumentsController_report: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    reason: "ERREUR_METADONNEES" | "MAUVAIS_FICHIER" | "FICHIER_ILLISIBLE" | "CORRIGE_FAUX" | "DOUBLON" | "CONTENU_INAPPROPRIE" | "AUTRE";
+                    message?: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    DocumentsAdminController_list: {
+        parameters: {
+            query?: {
+                status?: "DRAFT" | "PENDING_REVIEW" | "PUBLISHED" | "REJECTED" | "ARCHIVED";
+                q?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** Format: uuid */
+                            id: string;
+                            title: string;
+                            /** @enum {string} */
+                            status: "DRAFT" | "PENDING_REVIEW" | "PUBLISHED" | "REJECTED" | "ARCHIVED";
+                            academicYear: string;
+                            /** @enum {string} */
+                            evalType: "DEVOIR_SURVEILLE" | "EXAMEN_FINAL" | "RATTRAPAGE" | "TRAVAUX_PRATIQUES" | "TRAVAUX_DIRIGES" | "CONCOURS" | "AUTRE";
+                            subjectName: string;
+                            updatedAt: string;
+                            /** @enum {string|null} */
+                            scanStatus: "PENDING" | "CLEAN" | "INFECTED" | "ERROR" | "SKIPPED" | null;
+                            /** @enum {string|null} */
+                            processingStatus: "PENDING" | "RUNNING" | "DONE" | "FAILED" | "SKIPPED" | null;
+                        }[];
+                        total: number;
+                        page: number;
+                        pageSize: number;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    DocumentsAdminController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    title: string;
+                    description?: string;
+                    /** Format: uuid */
+                    subjectId: string;
+                    /** Format: uuid */
+                    semesterId: string;
+                    academicYear: string;
+                    examYear?: number;
+                    /** @enum {string} */
+                    evalType: "DEVOIR_SURVEILLE" | "EXAMEN_FINAL" | "RATTRAPAGE" | "TRAVAUX_PRATIQUES" | "TRAVAUX_DIRIGES" | "CONCOURS" | "AUTRE";
+                    teacherName?: string;
+                    durationMinutes?: number;
+                    keywords?: string;
+                    /** @enum {string} */
+                    publish?: "true" | "false";
+                    /** @enum {string} */
+                    allowDuplicate?: "true" | "false";
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        document: {
+                            /** Format: uuid */
+                            id: string;
+                            title: string;
+                            academicYear: string;
+                            examYear: number | null;
+                            /** @enum {string} */
+                            evalType: "DEVOIR_SURVEILLE" | "EXAMEN_FINAL" | "RATTRAPAGE" | "TRAVAUX_PRATIQUES" | "TRAVAUX_DIRIGES" | "CONCOURS" | "AUTRE";
+                            teacherName: string | null;
+                            durationMinutes: number | null;
+                            publishedAt: string | null;
+                            subject: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                code: string | null;
+                            };
+                            semester: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                label: string;
+                            };
+                            level: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                label: string;
+                            };
+                            programs: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                slug: string;
+                                faculty: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    name: string;
+                                    slug: string;
+                                };
+                            }[];
+                            file: {
+                                mimeType: string;
+                                pageCount: number | null;
+                                hasPreview: boolean;
+                            } | null;
+                            excerpt: string | null;
+                            description: string | null;
+                            keywords: string[];
+                            downloadCount: number;
+                            versionCount: number;
+                            /** @enum {string} */
+                            status: "DRAFT" | "PENDING_REVIEW" | "PUBLISHED" | "REJECTED" | "ARCHIVED";
+                            archivedAt: string | null;
+                            archiveReason: string | null;
+                            author: {
+                                /** Format: uuid */
+                                id: string;
+                                firstName: string;
+                                lastName: string;
+                            };
+                            versions: {
+                                /** Format: uuid */
+                                id: string;
+                                versionNo: number;
+                                isCurrent: boolean;
+                                changeNote: string | null;
+                                createdAt: string;
+                                file: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    originalFilename: string;
+                                    mimeType: string;
+                                    sizeBytes: number;
+                                    /** @enum {string} */
+                                    scanStatus: "PENDING" | "CLEAN" | "INFECTED" | "ERROR" | "SKIPPED";
+                                    scanSignature: string | null;
+                                    /** @enum {string} */
+                                    processingStatus: "PENDING" | "RUNNING" | "DONE" | "FAILED" | "SKIPPED";
+                                    processingError: string | null;
+                                    pageCount: number | null;
+                                    ocrApplied: boolean;
+                                };
+                            }[];
+                        };
+                        similar: {
+                            /** Format: uuid */
+                            id: string;
+                            title: string;
+                            similarity: number;
+                        }[];
+                        processingQueued: boolean;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    DocumentsAdminController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        title: string;
+                        academicYear: string;
+                        examYear: number | null;
+                        /** @enum {string} */
+                        evalType: "DEVOIR_SURVEILLE" | "EXAMEN_FINAL" | "RATTRAPAGE" | "TRAVAUX_PRATIQUES" | "TRAVAUX_DIRIGES" | "CONCOURS" | "AUTRE";
+                        teacherName: string | null;
+                        durationMinutes: number | null;
+                        publishedAt: string | null;
+                        subject: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            code: string | null;
+                        };
+                        semester: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            label: string;
+                        };
+                        level: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            label: string;
+                        };
+                        programs: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            slug: string;
+                            faculty: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                slug: string;
+                            };
+                        }[];
+                        file: {
+                            mimeType: string;
+                            pageCount: number | null;
+                            hasPreview: boolean;
+                        } | null;
+                        excerpt: string | null;
+                        description: string | null;
+                        keywords: string[];
+                        downloadCount: number;
+                        versionCount: number;
+                        /** @enum {string} */
+                        status: "DRAFT" | "PENDING_REVIEW" | "PUBLISHED" | "REJECTED" | "ARCHIVED";
+                        archivedAt: string | null;
+                        archiveReason: string | null;
+                        author: {
+                            /** Format: uuid */
+                            id: string;
+                            firstName: string;
+                            lastName: string;
+                        };
+                        versions: {
+                            /** Format: uuid */
+                            id: string;
+                            versionNo: number;
+                            isCurrent: boolean;
+                            changeNote: string | null;
+                            createdAt: string;
+                            file: {
+                                /** Format: uuid */
+                                id: string;
+                                originalFilename: string;
+                                mimeType: string;
+                                sizeBytes: number;
+                                /** @enum {string} */
+                                scanStatus: "PENDING" | "CLEAN" | "INFECTED" | "ERROR" | "SKIPPED";
+                                scanSignature: string | null;
+                                /** @enum {string} */
+                                processingStatus: "PENDING" | "RUNNING" | "DONE" | "FAILED" | "SKIPPED";
+                                processingError: string | null;
+                                pageCount: number | null;
+                                ocrApplied: boolean;
+                            };
+                        }[];
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    DocumentsAdminController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    title?: string;
+                    description?: string | null;
+                    /** Format: uuid */
+                    subjectId?: string;
+                    /** Format: uuid */
+                    semesterId?: string;
+                    academicYear?: string;
+                    examYear?: number | null;
+                    /** @enum {string} */
+                    evalType?: "DEVOIR_SURVEILLE" | "EXAMEN_FINAL" | "RATTRAPAGE" | "TRAVAUX_PRATIQUES" | "TRAVAUX_DIRIGES" | "CONCOURS" | "AUTRE";
+                    teacherName?: string | null;
+                    durationMinutes?: number | null;
+                    keywords?: string[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        title: string;
+                        academicYear: string;
+                        examYear: number | null;
+                        /** @enum {string} */
+                        evalType: "DEVOIR_SURVEILLE" | "EXAMEN_FINAL" | "RATTRAPAGE" | "TRAVAUX_PRATIQUES" | "TRAVAUX_DIRIGES" | "CONCOURS" | "AUTRE";
+                        teacherName: string | null;
+                        durationMinutes: number | null;
+                        publishedAt: string | null;
+                        subject: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            code: string | null;
+                        };
+                        semester: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            label: string;
+                        };
+                        level: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            label: string;
+                        };
+                        programs: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            slug: string;
+                            faculty: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                slug: string;
+                            };
+                        }[];
+                        file: {
+                            mimeType: string;
+                            pageCount: number | null;
+                            hasPreview: boolean;
+                        } | null;
+                        excerpt: string | null;
+                        description: string | null;
+                        keywords: string[];
+                        downloadCount: number;
+                        versionCount: number;
+                        /** @enum {string} */
+                        status: "DRAFT" | "PENDING_REVIEW" | "PUBLISHED" | "REJECTED" | "ARCHIVED";
+                        archivedAt: string | null;
+                        archiveReason: string | null;
+                        author: {
+                            /** Format: uuid */
+                            id: string;
+                            firstName: string;
+                            lastName: string;
+                        };
+                        versions: {
+                            /** Format: uuid */
+                            id: string;
+                            versionNo: number;
+                            isCurrent: boolean;
+                            changeNote: string | null;
+                            createdAt: string;
+                            file: {
+                                /** Format: uuid */
+                                id: string;
+                                originalFilename: string;
+                                mimeType: string;
+                                sizeBytes: number;
+                                /** @enum {string} */
+                                scanStatus: "PENDING" | "CLEAN" | "INFECTED" | "ERROR" | "SKIPPED";
+                                scanSignature: string | null;
+                                /** @enum {string} */
+                                processingStatus: "PENDING" | "RUNNING" | "DONE" | "FAILED" | "SKIPPED";
+                                processingError: string | null;
+                                pageCount: number | null;
+                                ocrApplied: boolean;
+                            };
+                        }[];
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    DocumentsAdminController_addVersion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    changeNote?: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        document: {
+                            /** Format: uuid */
+                            id: string;
+                            title: string;
+                            academicYear: string;
+                            examYear: number | null;
+                            /** @enum {string} */
+                            evalType: "DEVOIR_SURVEILLE" | "EXAMEN_FINAL" | "RATTRAPAGE" | "TRAVAUX_PRATIQUES" | "TRAVAUX_DIRIGES" | "CONCOURS" | "AUTRE";
+                            teacherName: string | null;
+                            durationMinutes: number | null;
+                            publishedAt: string | null;
+                            subject: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                code: string | null;
+                            };
+                            semester: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                label: string;
+                            };
+                            level: {
+                                /** Format: uuid */
+                                id: string;
+                                code: string;
+                                label: string;
+                            };
+                            programs: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                slug: string;
+                                faculty: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    name: string;
+                                    slug: string;
+                                };
+                            }[];
+                            file: {
+                                mimeType: string;
+                                pageCount: number | null;
+                                hasPreview: boolean;
+                            } | null;
+                            excerpt: string | null;
+                            description: string | null;
+                            keywords: string[];
+                            downloadCount: number;
+                            versionCount: number;
+                            /** @enum {string} */
+                            status: "DRAFT" | "PENDING_REVIEW" | "PUBLISHED" | "REJECTED" | "ARCHIVED";
+                            archivedAt: string | null;
+                            archiveReason: string | null;
+                            author: {
+                                /** Format: uuid */
+                                id: string;
+                                firstName: string;
+                                lastName: string;
+                            };
+                            versions: {
+                                /** Format: uuid */
+                                id: string;
+                                versionNo: number;
+                                isCurrent: boolean;
+                                changeNote: string | null;
+                                createdAt: string;
+                                file: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    originalFilename: string;
+                                    mimeType: string;
+                                    sizeBytes: number;
+                                    /** @enum {string} */
+                                    scanStatus: "PENDING" | "CLEAN" | "INFECTED" | "ERROR" | "SKIPPED";
+                                    scanSignature: string | null;
+                                    /** @enum {string} */
+                                    processingStatus: "PENDING" | "RUNNING" | "DONE" | "FAILED" | "SKIPPED";
+                                    processingError: string | null;
+                                    pageCount: number | null;
+                                    ocrApplied: boolean;
+                                };
+                            }[];
+                        };
+                        similar: {
+                            /** Format: uuid */
+                            id: string;
+                            title: string;
+                            similarity: number;
+                        }[];
+                        processingQueued: boolean;
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    DocumentsAdminController_publish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        title: string;
+                        academicYear: string;
+                        examYear: number | null;
+                        /** @enum {string} */
+                        evalType: "DEVOIR_SURVEILLE" | "EXAMEN_FINAL" | "RATTRAPAGE" | "TRAVAUX_PRATIQUES" | "TRAVAUX_DIRIGES" | "CONCOURS" | "AUTRE";
+                        teacherName: string | null;
+                        durationMinutes: number | null;
+                        publishedAt: string | null;
+                        subject: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            code: string | null;
+                        };
+                        semester: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            label: string;
+                        };
+                        level: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            label: string;
+                        };
+                        programs: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            slug: string;
+                            faculty: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                slug: string;
+                            };
+                        }[];
+                        file: {
+                            mimeType: string;
+                            pageCount: number | null;
+                            hasPreview: boolean;
+                        } | null;
+                        excerpt: string | null;
+                        description: string | null;
+                        keywords: string[];
+                        downloadCount: number;
+                        versionCount: number;
+                        /** @enum {string} */
+                        status: "DRAFT" | "PENDING_REVIEW" | "PUBLISHED" | "REJECTED" | "ARCHIVED";
+                        archivedAt: string | null;
+                        archiveReason: string | null;
+                        author: {
+                            /** Format: uuid */
+                            id: string;
+                            firstName: string;
+                            lastName: string;
+                        };
+                        versions: {
+                            /** Format: uuid */
+                            id: string;
+                            versionNo: number;
+                            isCurrent: boolean;
+                            changeNote: string | null;
+                            createdAt: string;
+                            file: {
+                                /** Format: uuid */
+                                id: string;
+                                originalFilename: string;
+                                mimeType: string;
+                                sizeBytes: number;
+                                /** @enum {string} */
+                                scanStatus: "PENDING" | "CLEAN" | "INFECTED" | "ERROR" | "SKIPPED";
+                                scanSignature: string | null;
+                                /** @enum {string} */
+                                processingStatus: "PENDING" | "RUNNING" | "DONE" | "FAILED" | "SKIPPED";
+                                processingError: string | null;
+                                pageCount: number | null;
+                                ocrApplied: boolean;
+                            };
+                        }[];
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    DocumentsAdminController_archive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reason: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        title: string;
+                        academicYear: string;
+                        examYear: number | null;
+                        /** @enum {string} */
+                        evalType: "DEVOIR_SURVEILLE" | "EXAMEN_FINAL" | "RATTRAPAGE" | "TRAVAUX_PRATIQUES" | "TRAVAUX_DIRIGES" | "CONCOURS" | "AUTRE";
+                        teacherName: string | null;
+                        durationMinutes: number | null;
+                        publishedAt: string | null;
+                        subject: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            code: string | null;
+                        };
+                        semester: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            label: string;
+                        };
+                        level: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            label: string;
+                        };
+                        programs: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            slug: string;
+                            faculty: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                slug: string;
+                            };
+                        }[];
+                        file: {
+                            mimeType: string;
+                            pageCount: number | null;
+                            hasPreview: boolean;
+                        } | null;
+                        excerpt: string | null;
+                        description: string | null;
+                        keywords: string[];
+                        downloadCount: number;
+                        versionCount: number;
+                        /** @enum {string} */
+                        status: "DRAFT" | "PENDING_REVIEW" | "PUBLISHED" | "REJECTED" | "ARCHIVED";
+                        archivedAt: string | null;
+                        archiveReason: string | null;
+                        author: {
+                            /** Format: uuid */
+                            id: string;
+                            firstName: string;
+                            lastName: string;
+                        };
+                        versions: {
+                            /** Format: uuid */
+                            id: string;
+                            versionNo: number;
+                            isCurrent: boolean;
+                            changeNote: string | null;
+                            createdAt: string;
+                            file: {
+                                /** Format: uuid */
+                                id: string;
+                                originalFilename: string;
+                                mimeType: string;
+                                sizeBytes: number;
+                                /** @enum {string} */
+                                scanStatus: "PENDING" | "CLEAN" | "INFECTED" | "ERROR" | "SKIPPED";
+                                scanSignature: string | null;
+                                /** @enum {string} */
+                                processingStatus: "PENDING" | "RUNNING" | "DONE" | "FAILED" | "SKIPPED";
+                                processingError: string | null;
+                                pageCount: number | null;
+                                ocrApplied: boolean;
+                            };
+                        }[];
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    DocumentsAdminController_restore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        title: string;
+                        academicYear: string;
+                        examYear: number | null;
+                        /** @enum {string} */
+                        evalType: "DEVOIR_SURVEILLE" | "EXAMEN_FINAL" | "RATTRAPAGE" | "TRAVAUX_PRATIQUES" | "TRAVAUX_DIRIGES" | "CONCOURS" | "AUTRE";
+                        teacherName: string | null;
+                        durationMinutes: number | null;
+                        publishedAt: string | null;
+                        subject: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            code: string | null;
+                        };
+                        semester: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            label: string;
+                        };
+                        level: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            label: string;
+                        };
+                        programs: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            slug: string;
+                            faculty: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                slug: string;
+                            };
+                        }[];
+                        file: {
+                            mimeType: string;
+                            pageCount: number | null;
+                            hasPreview: boolean;
+                        } | null;
+                        excerpt: string | null;
+                        description: string | null;
+                        keywords: string[];
+                        downloadCount: number;
+                        versionCount: number;
+                        /** @enum {string} */
+                        status: "DRAFT" | "PENDING_REVIEW" | "PUBLISHED" | "REJECTED" | "ARCHIVED";
+                        archivedAt: string | null;
+                        archiveReason: string | null;
+                        author: {
+                            /** Format: uuid */
+                            id: string;
+                            firstName: string;
+                            lastName: string;
+                        };
+                        versions: {
+                            /** Format: uuid */
+                            id: string;
+                            versionNo: number;
+                            isCurrent: boolean;
+                            changeNote: string | null;
+                            createdAt: string;
+                            file: {
+                                /** Format: uuid */
+                                id: string;
+                                originalFilename: string;
+                                mimeType: string;
+                                sizeBytes: number;
+                                /** @enum {string} */
+                                scanStatus: "PENDING" | "CLEAN" | "INFECTED" | "ERROR" | "SKIPPED";
+                                scanSignature: string | null;
+                                /** @enum {string} */
+                                processingStatus: "PENDING" | "RUNNING" | "DONE" | "FAILED" | "SKIPPED";
+                                processingError: string | null;
+                                pageCount: number | null;
+                                ocrApplied: boolean;
+                            };
+                        }[];
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    DocumentsAdminController_reprocess: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        title: string;
+                        academicYear: string;
+                        examYear: number | null;
+                        /** @enum {string} */
+                        evalType: "DEVOIR_SURVEILLE" | "EXAMEN_FINAL" | "RATTRAPAGE" | "TRAVAUX_PRATIQUES" | "TRAVAUX_DIRIGES" | "CONCOURS" | "AUTRE";
+                        teacherName: string | null;
+                        durationMinutes: number | null;
+                        publishedAt: string | null;
+                        subject: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            code: string | null;
+                        };
+                        semester: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            label: string;
+                        };
+                        level: {
+                            /** Format: uuid */
+                            id: string;
+                            code: string;
+                            label: string;
+                        };
+                        programs: {
+                            /** Format: uuid */
+                            id: string;
+                            name: string;
+                            slug: string;
+                            faculty: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                slug: string;
+                            };
+                        }[];
+                        file: {
+                            mimeType: string;
+                            pageCount: number | null;
+                            hasPreview: boolean;
+                        } | null;
+                        excerpt: string | null;
+                        description: string | null;
+                        keywords: string[];
+                        downloadCount: number;
+                        versionCount: number;
+                        /** @enum {string} */
+                        status: "DRAFT" | "PENDING_REVIEW" | "PUBLISHED" | "REJECTED" | "ARCHIVED";
+                        archivedAt: string | null;
+                        archiveReason: string | null;
+                        author: {
+                            /** Format: uuid */
+                            id: string;
+                            firstName: string;
+                            lastName: string;
+                        };
+                        versions: {
+                            /** Format: uuid */
+                            id: string;
+                            versionNo: number;
+                            isCurrent: boolean;
+                            changeNote: string | null;
+                            createdAt: string;
+                            file: {
+                                /** Format: uuid */
+                                id: string;
+                                originalFilename: string;
+                                mimeType: string;
+                                sizeBytes: number;
+                                /** @enum {string} */
+                                scanStatus: "PENDING" | "CLEAN" | "INFECTED" | "ERROR" | "SKIPPED";
+                                scanSignature: string | null;
+                                /** @enum {string} */
+                                processingStatus: "PENDING" | "RUNNING" | "DONE" | "FAILED" | "SKIPPED";
+                                processingError: string | null;
+                                pageCount: number | null;
+                                ocrApplied: boolean;
+                            };
+                        }[];
+                    };
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    DocumentsAdminController_versionFile: {
+        parameters: {
+            query?: {
+                variant?: "preview" | "original";
+                download?: "0" | "1";
+            };
+            header?: never;
+            path: {
+                id: string;
+                versionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    ReportsAdminController_list: {
+        parameters: {
+            query?: {
+                status?: "OPEN" | "IN_PROGRESS" | "RESOLVED" | "DISMISSED";
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** Format: uuid */
+                        documentId: string | null;
+                        documentTitle: string | null;
+                        /** @enum {string} */
+                        reason: "ERREUR_METADONNEES" | "MAUVAIS_FICHIER" | "FICHIER_ILLISIBLE" | "CORRIGE_FAUX" | "DOUBLON" | "CONTENU_INAPPROPRIE" | "AUTRE";
+                        message: string | null;
+                        /** @enum {string} */
+                        status: "OPEN" | "IN_PROGRESS" | "RESOLVED" | "DISMISSED";
+                        resolutionNote: string | null;
+                        createdAt: string;
+                    }[];
+                };
+            };
+            /** @description Trop de requêtes. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+            /** @description Erreur interne. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example 404 */
+                        statusCode: number;
+                        /**
+                         * @description Code stable, à utiliser par le client (les messages peuvent évoluer).
+                         * @example NOT_FOUND
+                         */
+                        code: string;
+                        /**
+                         * @description Message en français, affichable.
+                         * @example Ressource introuvable.
+                         */
+                        message: string;
+                        /** @description Précisions selon le code (champs invalides, contrainte, sondes…). */
+                        details?: unknown;
+                        /** @description Référence de la requête dans les journaux. */
+                        requestId?: string;
+                    };
+                };
+            };
+        };
+    };
+    ReportsAdminController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    status: "OPEN" | "IN_PROGRESS" | "RESOLVED" | "DISMISSED";
+                    resolutionNote?: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        id: string;
+                        /** Format: uuid */
+                        documentId: string | null;
+                        documentTitle: string | null;
+                        /** @enum {string} */
+                        reason: "ERREUR_METADONNEES" | "MAUVAIS_FICHIER" | "FICHIER_ILLISIBLE" | "CORRIGE_FAUX" | "DOUBLON" | "CONTENU_INAPPROPRIE" | "AUTRE";
+                        message: string | null;
+                        /** @enum {string} */
+                        status: "OPEN" | "IN_PROGRESS" | "RESOLVED" | "DISMISSED";
+                        resolutionNote: string | null;
+                        createdAt: string;
                     };
                 };
             };

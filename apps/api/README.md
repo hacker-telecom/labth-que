@@ -37,6 +37,42 @@ Tests : `npm test` (unitaires), `npm run test:e2e` (application réelle, Postgre
 - Administration (`academic.manage`) : `GET /api/admin/academic/structure`, création et modification par type, `POST …/:type/:id/archive|restore`, `GET …/:type/:id/impact`, `DELETE …/:type/:id`.
 - Suppression : refusée (`409 DELETE_BLOCKED`, analyse d'impact dans `details`) si un sujet perdait son classement ; une matière de tronc commun encore rattachée ailleurs ne bloque pas. Les rattachements de matières sont supprimés avec l'élément. L'archivage reste toujours possible.
 
+## Bibliothèque de documents
+
+### Routes
+
+- Public : `GET /api/documents` (recherche et filtres), `GET /api/documents/:id`, `GET /api/documents/:id/file` (`?variant=original`, `?download=1`), `POST /api/documents/:id/reports` (sans compte, 5 par heure et par IP).
+- Administration (`documents.manage`) : `GET|POST /api/admin/documents` (dépôt en `multipart/form-data`, champ `file`), `GET|PATCH /api/admin/documents/:id`, `POST …/:id/versions`, `…/:id/publish`, `…/:id/archive`, `…/:id/restore`, `…/:id/reprocess`, `GET …/:id/versions/:versionId/file`.
+- Signalements (`reports.handle`) : `GET /api/admin/reports`, `PATCH /api/admin/reports/:id`.
+
+### Dépôt
+
+| Contrôle | Comportement |
+|---|---|
+| Type réel | PDF, DOCX, JPEG, PNG, reconnus par leurs octets (pas l'extension). Sinon `415 UNSUPPORTED_FILE_TYPE`, rien n'est stocké. |
+| Taille | `UPLOAD_MAX_MB` (25 Mo par défaut), sinon `413`. |
+| Classement | La matière doit être enseignée au semestre choisi dans au moins une filière (`422 SUBJECT_NOT_OFFERED`). Un sujet de tronc commun apparaît dans toutes ses filières. |
+| Doublons | Fichier identique (SHA-256) : `409 DUPLICATE_FILE` avec le document existant, sauf `allowDuplicate=true`. Titres proches : renvoyés dans `similar`, à titre d'avertissement. |
+| Publication | `publish=true` (défaut) : publié automatiquement **après** analyse et extraction ; `false` : brouillon. |
+
+### Traitement (worker)
+
+Processus séparé : `npm run worker:dev` (développement), `node dist/worker.js` (production). Il consomme la file BullMQ `ingestion` (3 tentatives, attente exponentielle).
+
+1. **Antivirus** : flux `INSTREAM` vers clamd. Fichier infecté : effacé du stockage, statut `INFECTED` avec la signature, document refusé, entrée au journal. ClamAV injoignable : nouvelle tentative, puis `ERROR` — le fichier n'est jamais servi.
+2. **Extraction** : texte des PDF par page (`pdftotext`). PDF scanné (moins de 40 caractères utiles par page) : OCR Tesseract page par page, et un PDF interrogeable remplace l'original pour la visionneuse. DOCX : converti en PDF par LibreOffice pour la visionneuse. Images : OCR.
+3. **Promotion** : la nouvelle version devient courante, le document est publié si demandé. Un échec d'extraction n'empêche pas la publication (document lisible, mais non trouvable par son contenu) ; `reprocess` relance le traitement.
+
+Outils système nécessaires sur la machine du worker : `poppler-utils`, `tesseract-ocr-fra`, `tesseract-ocr-eng`, `libreoffice-writer-nogui`.
+
+### Consultation
+
+- Recherche : plein texte en français sans accents (titre, matière, filières, enseignant, mots-clés, texte extrait et OCR), tolérance aux fautes sur le titre, extrait avec les termes trouvés entre `[[ ]]`. Filtres : établissement, filière, niveau, semestre, matière, type d'évaluation, année d'examen, année universitaire, enseignant.
+- Fichiers : lecture par plages HTTP (`Range`, réponse 206) pour la visionneuse, `Content-Security-Policy: sandbox` pour qu'un PDF ne puisse exécuter aucun script, compteur de téléchargements incrémenté une seule fois par téléchargement.
+- Seuls les documents publiés, non archivés, dont la version courante est saine (ou non analysée en développement) sont visibles.
+
+Tests : `test/e2e/documents.e2e-spec.ts` (vrais fichiers PDF, PDF scanné, DOCX, PNG dans `test/fixtures/`, worker réel, faux serveur clamd, émulateur S3 moto).
+
 ## Base de données
 
 | Commande | Rôle |
