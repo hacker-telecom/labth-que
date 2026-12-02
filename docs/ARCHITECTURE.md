@@ -36,11 +36,11 @@
 |---|---|
 | Dépôt cible proposé | `hacker-telecom/labth-que` (« labthèque » : GitHub a remplacé le `è` par `-`). Contient un seul commit et un README d'une ligne. Rien à préserver. |
 | Autres dépôts du compte | Sans rapport avec ce projet (messagerie, filtrage LBC/FT) ou vides. |
-| Environnement de développement de Claude | Linux, Node 22 (Node 24 installable), Python 3.13, Docker 29, PostgreSQL 16 + pgvector 0.6, Redis, Tesseract (français), poppler, LibreOffice, OCRmyPDF et ClamAV installables par apt. |
+| Environnement de développement | Linux, Node 22 (Node 24 installable), Python 3.13, Docker 29, PostgreSQL 16 + pgvector 0.6, Redis, Tesseract (français), poppler, LibreOffice, OCRmyPDF et ClamAV installables par apt. |
 
 ### Limites de l'environnement de développement (impact sur les tests)
 
-L'environnement de travail de Claude n'accède qu'aux registres npm, PyPI, apt et à GitHub. Conséquences concrètes :
+L'environnement de développement n'accède qu'aux registres npm, PyPI, apt et à GitHub. Conséquences concrètes :
 
 | Limite | Conséquence | Parade |
 |---|---|---|
