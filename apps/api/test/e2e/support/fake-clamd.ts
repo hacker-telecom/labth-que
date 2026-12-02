@@ -7,7 +7,9 @@ import { createServer, type Server } from 'node:net';
  */
 export const EICAR = ['X5O!P%@AP[4\\PZX54(P^)7CC)7}', '$EICAR-STANDARD-ANTIVIRUS', '-TEST-FILE!$H+H*'].join('');
 
-export async function startFakeClamd(): Promise<{ port: number; close: () => Promise<void>; scans: () => number }> {
+export async function startFakeClamd(
+  options: { port?: number } = {},
+): Promise<{ port: number; close: () => Promise<void>; scans: () => number }> {
   let scans = 0;
   const server: Server = createServer((socket) => {
     let buffer = Buffer.alloc(0);
@@ -18,6 +20,10 @@ export async function startFakeClamd(): Promise<{ port: number; close: () => Pro
       if (!command) {
         const end = buffer.indexOf(0);
         if (end === -1) return;
+        if (buffer.subarray(0, end).toString() === 'zPING') {
+          socket.end('PONG\0');
+          return;
+        }
         if (buffer.subarray(0, end).toString() !== 'zINSTREAM') {
           socket.end('UNKNOWN COMMAND\0');
           return;
@@ -39,7 +45,7 @@ export async function startFakeClamd(): Promise<{ port: number; close: () => Pro
       }
     });
   });
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  await new Promise<void>((resolve) => server.listen(options.port ?? 0, '127.0.0.1', resolve));
   const address = server.address();
   if (!address || typeof address === 'string') throw new Error('adresse du faux clamd inconnue');
   return {

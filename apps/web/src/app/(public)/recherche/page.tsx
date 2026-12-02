@@ -57,10 +57,16 @@ async function Results({ searchParams }: PageProps) {
       <>
         {form}
         <div role="alert" className="mt-8 max-w-[60ch] rounded-doux bg-erreur-fond px-4 py-3 text-erreur">
-          Un des critères de recherche n’est pas valide.{' '}
-          <Link href="/recherche" className="font-semibold text-erreur underline">
-            Recommencer une recherche
-          </Link>
+          {result.reason === 'rate-limited' ? (
+            'Trop de recherches en peu de temps depuis votre connexion. Patientez une minute, puis relancez la recherche.'
+          ) : (
+            <>
+              Un des critères de recherche n’est pas valide.{' '}
+              <Link href="/recherche" className="font-semibold text-erreur underline">
+                Recommencer une recherche
+              </Link>
+            </>
+          )}
         </div>
       </>
     );

@@ -2,7 +2,7 @@
 
 Bibliothèque numérique universitaire de l'Université Aube Nouvelle (U-AUBEN) : anciens sujets de devoirs, examens, TP, TD et leurs corrigés, avec recherche plein texte, recherche sémantique et assistant pédagogique.
 
-> **État : en développement.** Utilisable en local ; pas encore installable sur un serveur (phase 11). Suivi détaillé : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+> **État : en développement.** Utilisable pour des tests : [`deploy/LISEZMOI.md`](deploy/LISEZMOI.md) explique comment le lancer avec Docker sur un ordinateur et obtenir un lien public https. Installation sur un serveur permanent : phase 11. Suivi détaillé : [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Ce qui fonctionne
 
@@ -19,7 +19,8 @@ Pas encore réalisé : corrigés, comptes étudiants et contributions, assistant
 apps/api/     API NestJS et worker (base de données, règles métier)
 apps/web/     Portail Next.js 16 (public et administration)
 tools/        Génération des types du client web depuis l'OpenAPI de l'API
-infra/        Initialisation PostgreSQL ; Docker, Nginx et sauvegardes (à venir, phase 11)
+deploy/       Mise en ligne de test : images Docker, Compose, Nginx, tunnel, scripts de lancement
+infra/        Initialisation PostgreSQL ; serveur permanent et sauvegardes (à venir, phase 11)
 docs/         Architecture (ARCHITECTURE.md) et design system (DESIGN.md)
 ```
 

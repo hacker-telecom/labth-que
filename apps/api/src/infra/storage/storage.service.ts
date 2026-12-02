@@ -18,7 +18,7 @@ export interface StoredObject {
 }
 
 /**
- * Stockage des fichiers dans un service compatible S3 (MinIO en production).
+ * Stockage des fichiers dans un service compatible S3 (SeaweedFS, Garage, S3 hébergé…).
  * Le compartiment n'est jamais public : tout fichier est servi par l'API,
  * qui vérifie la publication et l'analyse antivirus avant chaque envoi.
  */
@@ -41,23 +41,48 @@ export class StorageService implements OnModuleInit {
     });
   }
 
-  /** Crée le compartiment s'il n'existe pas (premier démarrage). */
-  async onModuleInit(): Promise<void> {
-    try {
-      await this.client.send(new HeadBucketCommand({ Bucket: this.bucket }));
-    } catch (error) {
-      const status = (error as { $metadata?: { httpStatusCode?: number } }).$metadata?.httpStatusCode;
-      if (status !== 404) {
-        // Stockage injoignable : l'API démarre, les dépôts échoueront avec une erreur claire.
-        this.logger.error({ err: error }, 'Stockage S3 injoignable au démarrage');
+  /** Résolue quand le compartiment existe ; recréée à la demande après un échec. */
+  private bucketReady?: Promise<void>;
+
+  /**
+   * Au démarrage, le stockage peut ne pas encore répondre (conteneurs lancés
+   * ensemble) : l'API démarre quand même, et le compartiment est vérifié (ou
+   * créé) en arrière-plan, avec de nouvelles tentatives.
+   */
+  onModuleInit(): void {
+    this.bucketReady = this.ensureBucket();
+    this.bucketReady.catch((error: unknown) => {
+      this.bucketReady = undefined;
+      this.logger.error({ err: error }, 'Stockage S3 injoignable : nouvelle vérification au prochain dépôt');
+    });
+  }
+
+  /** Vérifie que le compartiment existe, le crée sinon. Réessaie tant que le service ne répond pas. */
+  async ensureBucket(attempts = 30, baseDelayMs = 500): Promise<void> {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        await this.client.send(new HeadBucketCommand({ Bucket: this.bucket }));
         return;
+      } catch (error) {
+        const status = (error as { $metadata?: { httpStatusCode?: number } }).$metadata?.httpStatusCode;
+        if (status === 404) {
+          await this.client.send(new CreateBucketCommand({ Bucket: this.bucket }));
+          this.logger.log(`Compartiment « ${this.bucket} » créé`);
+          return;
+        }
+        if (attempt >= attempts) throw error;
+        await new Promise((resolve) => setTimeout(resolve, Math.min(baseDelayMs * 2 ** (attempt - 1), 5_000)));
       }
-      await this.client.send(new CreateBucketCommand({ Bucket: this.bucket }));
-      this.logger.log(`Compartiment « ${this.bucket} » créé`);
     }
   }
 
   async put(key: string, body: Buffer, contentType: string): Promise<void> {
+    // Premier dépôt avant la fin de la vérification de démarrage : on l'attend.
+    this.bucketReady ??= this.ensureBucket(3);
+    await this.bucketReady.catch((error: unknown) => {
+      this.bucketReady = undefined;
+      throw error;
+    });
     await this.client.send(
       new PutObjectCommand({ Bucket: this.bucket, Key: key, Body: body, ContentType: contentType }),
     );

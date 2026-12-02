@@ -57,3 +57,27 @@ export function scanWithClamd(
     });
   });
 }
+
+/**
+ * Le démon répond-il ? (commande « zPING », réponse « PONG »). Au démarrage, ClamAV
+ * charge ses signatures pendant plusieurs minutes sans accepter de connexion.
+ */
+export function pingClamd(options: { host: string; port: number; timeoutMs?: number }): Promise<boolean> {
+  return new Promise((resolve) => {
+    const socket = connect({ host: options.host, port: options.port });
+    let response = '';
+    const finish = (ok: boolean) => {
+      clearTimeout(timeout);
+      socket.destroy();
+      resolve(ok);
+    };
+    const timeout = setTimeout(() => finish(false), options.timeoutMs ?? 5_000);
+    socket.on('connect', () => socket.write('zPING\0'));
+    socket.on('data', (data) => {
+      response += data.toString('latin1');
+      if (response.includes('\0')) finish(response.replace(/\0/g, '').trim() === 'PONG');
+    });
+    socket.on('error', () => finish(false));
+    socket.on('end', () => finish(response.replace(/\0/g, '').trim() === 'PONG'));
+  });
+}

@@ -1,0 +1,17 @@
+# Contexte de construction des images : le code source seulement.
+**/node_modules
+**/dist
+**/.next
+**/test-results
+**/playwright-report
+**/coverage
+apps/web/public/pdfjs
+apps/web/e2e/screenshots
+.git
+.github
+**/.env
+**/.env.*
+!**/.env.example
+deploy/.env
+deploy/secrets
+*.bundle
